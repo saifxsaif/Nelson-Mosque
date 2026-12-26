@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Landmark } from "lucide-react";
+import { Clock, Landmark } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { Container } from "@/components/ui/container";
 import { DesktopNav } from "./desktop-nav";
@@ -7,7 +7,8 @@ import { MobileNav } from "./mobile-nav";
 
 /**
  * Shared header. Compact 64px bar on mobile, 80px on desktop.
- * The "Prayer Times" shortcut is kept on both breakpoints.
+ * Desktop shows a "Prayer Times" shortcut. Mobile shows a compact "Prayers" pill
+ * beside the menu button, both linking to /prayer-times.
  */
 export function SiteHeader() {
   return (
@@ -32,9 +33,16 @@ export function SiteHeader() {
           <DesktopNav />
           <Link
             href="/prayer-times"
-            className="inline-flex min-h-11 items-center rounded-sm bg-deep-forest-green px-4 text-sm font-semibold text-soft-white transition-colors duration-state-change hover:bg-primary-20"
+            className="hidden min-h-11 items-center rounded-sm bg-deep-forest-green px-4 text-sm font-semibold text-soft-white transition-colors duration-state-change hover:bg-primary-20 lg:inline-flex"
           >
             Prayer Times
+          </Link>
+          <Link
+            href="/prayer-times"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-deep-forest-green px-3 text-sm font-semibold text-soft-white transition-colors duration-state-change hover:bg-primary-20 lg:hidden"
+          >
+            <Clock aria-hidden="true" className="size-4" />
+            Prayers
           </Link>
           <MobileNav />
         </div>

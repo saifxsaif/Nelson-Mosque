@@ -44,15 +44,15 @@
 
 ## 3. Sanity foundation and editorial content
 
-- [ ] **P1-16** Configure the Sanity client using the existing project ID `9s8odfhd` and dataset `production`.
-- [ ] **P1-17** Configure image URL helpers and typed GROQ query conventions.
-- [ ] **P1-18** Create the essential Sanity schemas for events, announcements, gallery content, about content, and site settings.
-- [ ] **P1-19** Add field validation for required titles/slugs/dates and meaningful image alt text where appropriate.
+- [x] **P1-16** Configure the Sanity client using the existing project ID `9s8odfhd` and dataset `production`.
+- [x] **P1-17** Configure image URL helpers and typed GROQ query conventions.
+- [x] **P1-18** Create the essential Sanity schemas for events, announcements, gallery content, about content, and site settings.
+- [x] **P1-19** Add field validation for required titles/slugs/dates and meaningful image alt text where appropriate.
 - [ ] **P1-20** Integrate Sanity Studio at `/admin` if compatible with the project; otherwise document the smallest supported Studio setup.
 - [ ] **P1-21** Use Sanity's native draft/published workflow, preview, revision history, and access controls instead of recreating them.
-- [ ] **P1-22** Ensure public GROQ queries return published content only.
+- [x] **P1-22** Ensure public GROQ queries return published content only.
 - [ ] **P1-23** Add a small set of safe development fixtures or placeholders only where necessary. Clearly identify them as placeholders and do not publish them as verified community facts.
-- [ ] **P1-24** Implement the simplest reliable content revalidation approach. If using a webhook endpoint, protect it with a secret and keep the secret server-side.
+- [x] **P1-24** Implement the simplest reliable content revalidation approach. If using a webhook endpoint, protect it with a secret and keep the secret server-side.
 
 **Acceptance checkpoint:** Studio can manage the required content types, public queries do not expose drafts, and no credentials are exposed to the browser.
 

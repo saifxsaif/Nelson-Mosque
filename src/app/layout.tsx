@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Manrope, Playfair_Display, Red_Hat_Mono } from "next/font/google";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -31,6 +29,10 @@ export const metadata: Metadata = {
   description: SITE.description,
 };
 
+/**
+ * Root shell only: fonts, language and body. The public header and footer
+ * live in the (site) group, so /admin (Sanity Studio) renders without them.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -40,15 +42,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${manrope.variable} ${redHatMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface font-sans text-on-surface">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-deep-forest-green focus:px-4 focus:py-2 focus:text-soft-white"
-        >
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <div className="flex flex-1 flex-col">{children}</div>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );
