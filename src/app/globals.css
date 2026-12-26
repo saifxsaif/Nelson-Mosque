@@ -78,11 +78,11 @@
   /* Elevation */
   --shadow-soft: 0 4px 24px -4px rgba(23, 63, 53, 0.06);
 
-  /* Motion */
-  --ease-state: ease-out;
+  /* Motion: Tailwind utilities are duration-state-change, duration-surface-enter, etc. */
+  --ease-state-change: ease-out;
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
   --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
-  --duration-state: 150ms;
+  --duration-state-change: 150ms;
   --duration-surface-enter: 280ms;
   --duration-surface-exit: 180ms;
 }
@@ -105,6 +105,8 @@
     font-weight: 600;
   }
 
+  /* One shared focus ring for every keyboard-operable control (Requirement 2.9):
+     2px solid outline, offset from the edge, deep forest green on ivory/white. */
   :focus-visible {
     outline: 2px solid var(--color-deep-forest-green);
     outline-offset: 2px;

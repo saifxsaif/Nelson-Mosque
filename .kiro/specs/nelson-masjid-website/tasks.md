@@ -32,12 +32,12 @@
 
 ## 2. Shared site shell and reusable UI
 
-- [ ] **P1-09** Implement the shared public-site layout and semantic page structure.
-- [ ] **P1-10** Build the responsive header and desktop navigation to match the Stitch references.
-- [ ] **P1-11** Build the mobile navigation with keyboard support, clear open/close behaviour, and appropriate touch targets.
-- [ ] **P1-12** Build the footer using only confirmed information or clearly marked development placeholders.
-- [ ] **P1-13** Build reusable buttons, links, section headings, cards, badges/status labels, containers, and image treatments as needed.
-- [ ] **P1-14** Establish consistent responsive breakpoints, spacing, focus states, and reduced-motion behaviour.
+- [x] **P1-09** Implement the shared public-site layout and semantic page structure.
+- [x] **P1-10** Build the responsive header and desktop navigation to match the Stitch references.
+- [x] **P1-11** Build the mobile navigation with keyboard support, clear open/close behaviour, and appropriate touch targets.
+- [x] **P1-12** Build the footer using only confirmed information or clearly marked development placeholders.
+- [x] **P1-13** Build reusable buttons, links, section headings, cards, badges/status labels, containers, and image treatments as needed.
+- [x] **P1-14** Establish consistent responsive breakpoints, spacing, focus states, and reduced-motion behaviour.
 - [ ] **P1-15** Check shared components at desktop and mobile widths against the supplied Stitch screenshots.
 
 **Acceptance checkpoint:** Header, navigation, footer, and shared components are consistent, responsive, keyboard-usable, and visually aligned with Stitch.

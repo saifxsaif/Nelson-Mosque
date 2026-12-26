@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, Playfair_Display, Red_Hat_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -21,9 +24,11 @@ const redHatMono = Red_Hat_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nelson Islamic Community",
-  description:
-    "Prayer times, events, announcements and community information for the Nelson Islamic Community in Aotearoa New Zealand.",
+  title: {
+    default: `${SITE.brandName} | ${SITE.formalName}`,
+    template: `%s | ${SITE.brandName}`,
+  },
+  description: SITE.description,
 };
 
 export default function RootLayout({
@@ -34,8 +39,16 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${manrope.variable} ${redHatMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-surface text-on-surface font-sans">
-        {children}
+      <body className="flex min-h-full flex-col bg-surface font-sans text-on-surface">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-deep-forest-green focus:px-4 focus:py-2 focus:text-soft-white"
+        >
+          Skip to main content
+        </a>
+        <SiteHeader />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );
