@@ -1,0 +1,600 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nelson Masjid — A Place of Prayer, Community &amp; Belonging</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#173F35',
+        'muted-sage-green': '#829B87',
+        'warm-ivory': '#F8F6F0',
+        'soft-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'dark-charcoal': '#252A27',
+        'muted-gray-green': '#6C756F',
+        'primary-10': '#002019',
+        'primary-20': '#0D372D',
+        'primary-30': '#274E43',
+        'primary-90': '#C1ECDD',
+        'primary-95': '#E6F0EC',
+        'secondary-90': '#CFE9D3',
+        'secondary-95': '#EBF2EC',
+        'tertiary-95': '#F7EFE2',
+        'neutral-90': '#E4E2DD',
+        'neutral-95': '#F3F1EB',
+        'outline': '#8B928F',
+        'outline-variant': '#DCD9D0',
+        'primary': '#173F35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F0EC',
+        'on-primary-container': '#173F35',
+        'secondary': '#829B87',
+        'on-secondary': '#092012',
+        'secondary-container': '#EBF2EC',
+        'on-secondary-container': '#1F3526',
+        'accent': '#C5A46D',
+        'on-accent': '#271900',
+        'accent-container': '#F7EFE2',
+        'on-accent-container': '#422D01',
+        'surface': '#F8F6F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F1EB',
+        'surface-container': '#EDEAE1',
+        'surface-container-high': '#E4E2DD',
+        'on-surface': '#252A27',
+        'on-surface-variant': '#58605D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#755A2A',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEED8',
+        'on-warning-container': '#271900',
+        'success': '#1F513F',
+        'on-success': '#FFFFFF',
+        'success-container': '#CFE9D3',
+        'on-success-container': '#092012',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '72px',
+        'section-lg': '96px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .geometric-motif {
+      background-image: radial-gradient(circle at 1px 1px, rgba(197, 164, 109, 0.16) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Desktop Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
+        <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-accent shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 3L14.5 7.5L19 10L14.5 12.5L12 17L9.5 12.5L5 10L9.5 7.5L12 3Z"></path>
+            <path d="M4 20H20" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-tight">Nelson Masjid</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nelson, Aotearoa NZ</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../home-desktop/HomeDesktop.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-accent py-1">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../prayer-times/PrayerTimes.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">Prayer Times</span>
+        </a>
+        <a href="../about/About.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">About</span>
+        </a>
+        <a href="../events/Events.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">Events</span>
+        </a>
+        <a href="../gallery/Gallery.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">Gallery</span>
+        </a>
+        <a href="../announcements/Announcements.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">Announcements</span>
+        </a>
+        <a href="../contact/ContactLocation.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../prayer-times/PrayerTimes.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-20 active:bg-primary-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-lg">Prayer Times</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative bg-primary-10 overflow-hidden">
+      <div class="relative max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <img src="images/image_1.png" alt="Contemporary timber and limestone architecture of Nelson Masjid surrounded by native greenery in morning light" class="absolute inset-0 w-full h-full object-cover opacity-40">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-10/95 via-primary-10/80 to-primary-10/55" aria-hidden="true"></div>
+
+        <div class="relative z-10 lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-primary-20 border border-accent/40">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-warm-ivory">Nelson, New Zealand · Placeholder Demo</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary text-balance">
+            A Place of Prayer, Community &amp; Belonging
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-95 max-w-prose text-pretty">
+            Welcoming local Muslims, families, students, and neighbours across Nelson and Tasman. Join us for the five daily prayers, Friday Jumu&#39;ah, community gatherings, and quiet reflection.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-accent -->
+            <a href="../prayer-times/PrayerTimes.html" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-tertiary-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">View Prayer Times</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="../about/About.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded border border-warm-ivory/40 bg-primary-20/80 text-on-primary font-label text-label-lg hover:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-ivory transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Explore Our Community</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Next Prayer Highlight Card in Hero -->
+        <div class="relative z-10 lg:col-span-5">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Next Congregational Prayer</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Asr Prayer</h2>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">In 01h 24m*</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md bg-surface-container-low p-gutter-md rounded-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Adhan (Placeholder)</span>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">04:45 PM</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Iqama (Placeholder)</span>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">05:00 PM</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-on-surface-variant pt-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Friday Jumu&#39;ah: 1:15 PM*</span>
+              <a href="../prayer-times/PrayerTimes.html" class="inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline">
+                <span data-design-text-token="label-lg">Full Timetable</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Prayer Timetable Strip -->
+    <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl -mt-8 relative z-20">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">mosque</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Today&#39;s Prayer Times</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">· Saturday, 26 December (Placeholder Timetable)</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nelson, NZ Local Time</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Fajr</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">05:15 AM*</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Iqama 05:35 AM</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Dhuhr</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">01:25 PM*</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Iqama 01:40 PM</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-primary-container border border-primary flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Asr</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container">Next</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-primary-container tabular-nums">04:45 PM*</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container tabular-nums">Iqama 05:00 PM</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Maghrib</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">08:42 PM*</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Iqama 08:47 PM</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Isha</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">10:15 PM*</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Iqama 10:25 PM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Announcements Section -->
+    <section class="max-w-7xl mx-auto px-gutter-xl py-section">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">Community Notices</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Latest Announcements</h2>
+        </div>
+        <a href="../announcements/Announcements.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+          <span data-design-text-token="label-lg">View All Announcements</span>
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Urgent / Important Notice -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <!-- COMPONENT: badge-error -->
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">priority_high</span>
+                <span data-design-text-token="label-sm">Important Notice</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">24 Dec 2026</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Updated Summer Jumu&#39;ah &amp; Parking Guidance</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              During peak summer Fridays, please use the designated overflow parking along the side street and leave accessible bays clear for elders.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <a href="../announcements/Announcements.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+              <span data-design-text-token="label-lg">Read Full Notice</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Regular Update 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Education</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">20 Dec 2026</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Term 1 Weekend Madrasah Enrolments Open</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Registration is now open for children aged 5–13 for Quran reading, Islamic studies, and gentle character-building classes.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <a href="../announcements/Announcements.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+              <span data-design-text-token="label-lg">Read Update</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Regular Update 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Community</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">15 Dec 2026</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Nelson Welcome Packs for New Arrivals</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Moving to the Nelson-Tasman region? Reach out to our hospitality volunteers for halal grocery tips, housing advice, and local introductions.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <a href="../announcements/Announcements.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+              <span data-design-text-token="label-lg">Read Update</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section class="bg-surface-container-low border-y border-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">Gatherings &amp; Learning</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Upcoming Community Events</h2>
+          </div>
+          <a href="../events/Events.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+            <span data-design-text-token="label-lg">Explore All Events</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-interactive -->
+          <a href="../events/Events.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col h-full">
+            <img src="images/image_2.png" alt="Community shared dinner around wooden tables" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container">Community Dinner</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sat 2 Jan · 6:30 PM</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">Monthly Community Potluck &amp; Tea</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Bring a dish to share and meet families, students, and new neighbours in our main community hall.</p>
+            </div>
+          </a>
+
+          <a href="../events/Events.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col h-full">
+            <img src="images/image_3.png" alt="Youth mentorship study circle in a sunlit library" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">Educational</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Wed 6 Jan · 5:30 PM</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">Youth Halaqa &amp; Mentorship Evening</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Open discussion on faith, identity, and service for Nelson high school and tertiary students.</p>
+            </div>
+          </a>
+
+          <a href="../events/Events.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col h-full">
+            <img src="images/image_4.png" alt="Families gathering outdoors on a sunny New Zealand lawn" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">Family Activity</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sun 10 Jan · 10:00 AM</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">Tahunanui Summer Family Picnic</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">An outdoor morning of halal barbecue, children&#39;s games, and relaxed fellowship by the bay.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Masjid Split Section -->
+    <section class="max-w-7xl mx-auto px-gutter-xl py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6">
+          <img src="images/image_5.png" alt="Sunlit interior of the Nelson Masjid prayer hall with cedar beams and soft sage carpet" class="w-full h-96 object-cover rounded-xl border border-outline-variant shadow-sm">
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg lg:pl-gutter-lg">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">Our Sanctuary</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            Rooted in Peace, Hospitality &amp; Service
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Nelson Masjid serves as a spiritual home for Muslims from over twenty cultural backgrounds living across Nelson, Stoke, Richmond, and Motueka. Whether you are stopping by for a quiet prayer or visiting for the first time, our doors are open.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../about/About.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-20 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Learn About Our Masjid</span>
+            </a>
+            <a href="../contact/ContactLocation.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded text-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Plan a First Visit</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="bg-surface-container-low border-y border-outline-variant py-section geometric-motif">
+      <div class="max-w-7xl mx-auto px-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">Life at the Masjid</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Community &amp; Architecture Gallery</h2>
+          </div>
+          <a href="../gallery/Gallery.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+            <span data-design-text-token="label-lg">Open Full Gallery</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+          <a href="../gallery/Gallery.html" class="md:col-span-2 group overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+            <img src="images/image_1.png" alt="Mosque exterior courtyard in morning light" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+          <a href="../gallery/Gallery.html" class="group overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+            <img src="images/image_6.png" alt="Timber colonnade and sunlit courtyard" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+          <a href="../gallery/Gallery.html" class="group overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+            <img src="images/image_7.png" alt="Open Quran on handcrafted timber lectern" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Directions Preview -->
+    <section class="max-w-7xl mx-auto px-gutter-xl py-section">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">Visit Us</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Finding Nelson Masjid</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Located minutes from central Nelson with accessible entry, dedicated wudhu facilities, and street parking nearby.
+            </p>
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">123 Tasman Street (Placeholder), Nelson 7010, New Zealand</span>
+              </div>
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Open daily for all five prayers · Jumu&#39;ah 1:15 PM*</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../contact/ContactLocation.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-20 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-lg">Get Directions</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-7 relative min-h-[320px] bg-surface-container-low">
+          <img src="images/image_8.png" alt="Minimalist map preview of Nelson, New Zealand" class="w-full h-full object-cover">
+          <div class="absolute bottom-gutter-md left-gutter-md bg-surface-container-lowest/95 border border-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm flex items-center gap-gutter-sm">
+            <span class="w-3 h-3 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nelson Masjid · Central Nelson (Placeholder Map)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Desktop Footer -->
+  <footer class="bg-primary text-on-primary border-t-2 border-accent/40">
+    <div class="max-w-7xl mx-auto px-gutter-xl py-section-sm grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-accent text-headline-sm" aria-hidden="true">mosque</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">Nelson Masjid</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95 text-pretty">
+          Serving the Muslim community and neighbours across Nelson and Tasman with daily congregational prayers, education, and warm hospitality.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-wider mb-1">Navigation</h3>
+        <a href="../home-desktop/HomeDesktop.html" class="font-body text-body-sm text-primary-95 hover:text-on-primary">Home</a>
+        <a href="../prayer-times/PrayerTimes.html" class="font-body text-body-sm text-primary-95 hover:text-on-primary">Prayer Times</a>
+        <a href="../about/About.html" class="font-body text-body-sm text-primary-95 hover:text-on-primary">About the Masjid</a>
+        <a href="../events/Events.html" class="font-body text-body-sm text-primary-95 hover:text-on-primary">Community Events</a>
+        <a href="../gallery/Gallery.html" class="font-body text-body-sm text-primary-95 hover:text-on-primary">Photo Gallery</a>
+        <a href="../announcements/Announcements.html" class="font-body text-body-sm text-primary-95 hover:text-on-primary">Announcements</a>
+        <a href="../contact/ContactLocation.html" class="font-body text-body-sm text-primary-95 hover:text-on-primary">Contact &amp; Location</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-wider mb-1">Visit &amp; Contact</h3>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">123 Tasman Street (Placeholder)<br>Nelson 7010, New Zealand</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">contact@nelsonmasjid-placeholder.nz</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">+64 3 000 0000 (Placeholder)</p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="bg-primary-20 border border-primary-30 rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase tracking-wider">Quick Prayer Access</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary">Next: Asr · 05:00 PM*</span>
+          <a href="../prayer-times/PrayerTimes.html" class="font-label text-label-md text-primary-90 hover:underline mt-1">View Monthly Schedule →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-primary-30">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">© 2026 Nelson Masjid Community Concept · Placeholder details for design preview.</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">*Timings are placeholders following the masjid&#39;s approved timetable format.</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nelson Masjid — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#173F35',
+        'muted-sage-green': '#829B87',
+        'warm-ivory': '#F8F6F0',
+        'soft-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'dark-charcoal': '#252A27',
+        'muted-gray-green': '#6C756F',
+        'primary-10': '#002019',
+        'primary-20': '#0D372D',
+        'primary-30': '#274E43',
+        'primary-90': '#C1ECDD',
+        'primary-95': '#E6F0EC',
+        'secondary-90': '#CFE9D3',
+        'secondary-95': '#EBF2EC',
+        'tertiary-95': '#F7EFE2',
+        'neutral-90': '#E4E2DD',
+        'neutral-95': '#F3F1EB',
+        'outline': '#8B928F',
+        'outline-variant': '#DCD9D0',
+        'primary': '#173F35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F0EC',
+        'on-primary-container': '#173F35',
+        'secondary': '#829B87',
+        'on-secondary': '#092012',
+        'secondary-container': '#EBF2EC',
+        'on-secondary-container': '#1F3526',
+        'accent': '#C5A46D',
+        'on-accent': '#271900',
+        'accent-container': '#F7EFE2',
+        'on-accent-container': '#422D01',
+        'surface': '#F8F6F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F1EB',
+        'surface-container': '#EDEAE1',
+        'surface-container-high': '#E4E2DD',
+        'on-surface': '#252A27',
+        'on-surface-variant': '#58605D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#755A2A',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEED8',
+        'on-warning-container': '#271900',
+        'success': '#1F513F',
+        'on-success': '#FFFFFF',
+        'success-container': '#CFE9D3',
+        'on-success-container': '#092012',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '72px',
+        'section-lg': '96px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Compact Mobile Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+      <a href="../home-mobile/HomeMobile.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center text-accent shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 3L14.5 7.5L19 10L14.5 12.5L12 17L9.5 12.5L5 10L9.5 7.5L12 3Z"></path>
+            <path d="M4 20H20" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface leading-tight">Nelson Masjid</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nelson, NZ</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../prayer-times/PrayerTimes.html" class="inline-flex items-center gap-1 px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-sm">Prayers</span>
+        </a>
+        <!-- COMPONENT: button-icon -->
+        <button id="mobileMenuBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant bg-surface-container-lowest text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Menu Drawer -->
+    <nav id="mobileMenuDrawer" aria-label="Mobile Navigation" hidden class="border-t border-outline-variant bg-surface-container-lowest px-page-margin py-gutter-md flex flex-col gap-gutter-xs">
+      <a href="../home-mobile/HomeMobile.html" class="py-2.5 px-3 rounded bg-primary-container text-on-primary-container font-label text-label-lg">Home</a>
+      <a href="../prayer-times/PrayerTimes.html" class="py-2.5 px-3 rounded text-on-surface font-label text-label-lg hover:bg-surface-container-low">Prayer Times</a>
+      <a href="../about/About.html" class="py-2.5 px-3 rounded text-on-surface font-label text-label-lg hover:bg-surface-container-low">About the Masjid</a>
+      <a href="../events/Events.html" class="py-2.5 px-3 rounded text-on-surface font-label text-label-lg hover:bg-surface-container-low">Community Events</a>
+      <a href="../gallery/Gallery.html" class="py-2.5 px-3 rounded text-on-surface font-label text-label-lg hover:bg-surface-container-low">Photo Gallery</a>
+      <a href="../announcements/Announcements.html" class="py-2.5 px-3 rounded text-on-surface font-label text-label-lg hover:bg-surface-container-low">Announcements</a>
+      <a href="../contact/ContactLocation.html" class="py-2.5 px-3 rounded text-on-surface font-label text-label-lg hover:bg-surface-container-low">Contact &amp; Location</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex flex-col gap-gutter-xl pb-section-sm">
+    <!-- Mobile Hero -->
+    <section class="relative bg-primary-10 px-page-margin py-gutter-xl overflow-hidden">
+      <img src="images/image_1.png" alt="Nelson Masjid exterior" class="absolute inset-0 w-full h-full object-cover opacity-40">
+      <div class="absolute inset-0 bg-gradient-to-b from-primary-10/90 via-primary-10/80 to-primary-10/95" aria-hidden="true"></div>
+      <div class="relative z-10 flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase tracking-wider">Nelson, New Zealand</span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-primary text-balance">
+          A Place of Prayer, Community &amp; Belonging
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-95 text-pretty">
+          Serving local Muslims, families, and neighbours across Nelson and Tasman.
+        </p>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <a href="../prayer-times/PrayerTimes.html" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-gutter-md py-3 rounded bg-accent text-on-accent font-label text-label-lg">
+            <span data-design-text-token="label-lg">View Prayer Times</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="../about/About.html" class="w-full min-h-[44px] inline-flex items-center justify-center px-gutter-md py-3 rounded border border-warm-ivory/40 bg-primary-20/80 text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Explore Our Community</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prominent Next Prayer & Card-Based Daily Timetable -->
+    <section class="px-page-margin flex flex-col gap-gutter-md">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2 border-b border-outline-variant pb-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Next Prayer</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Asr · 05:00 PM*</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-3 py-1 rounded-full bg-accent-container text-on-accent-container">In 01h 24m*</span>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <div class="py-2.5 flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Fajr</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">05:15 / 05:35 AM</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Dhuhr</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">01:25 / 01:40 PM</span>
+          </div>
+          <div class="py-2.5 px-2 -mx-2 rounded bg-primary-container flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary-container">Asr (Next)</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-primary-container tabular-nums">04:45 / 05:00 PM</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Maghrib</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">08:42 / 08:47 PM</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Isha</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">10:15 / 10:25 PM</span>
+          </div>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">*Placeholder Adhan / Iqama times · Jumu&#39;ah Fridays 1:15 PM*</span>
+      </div>
+    </section>
+
+    <!-- Important Announcement -->
+    <section class="px-page-margin flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Announcements</h2>
+        <a href="../announcements/Announcements.html" class="font-label text-label-md text-primary">See All</a>
+      </div>
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <span class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">priority_high</span>
+          <span data-design-text-token="label-sm">Important Notice</span>
+        </span>
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Updated Summer Jumu&#39;ah &amp; Parking Guidance</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Please use designated overflow street parking on Fridays and keep accessible bays clear.</p>
+      </article>
+    </section>
+
+    <!-- Featured Upcoming Event -->
+    <section class="px-page-margin flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Upcoming Events</h2>
+        <a href="../events/Events.html" class="font-label text-label-md text-primary">All Events</a>
+      </div>
+      <a href="../events/Events.html" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+        <img src="images/image_2.png" alt="Community shared dinner" class="w-full h-44 object-cover">
+        <div class="p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Sat 2 Jan · 6:30 PM</span>
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Monthly Community Potluck &amp; Tea</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Share a dish and connect with local families and students.</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Mobile Location Card -->
+    <section class="px-page-margin flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Visit Us</h2>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+        <img src="images/image_3.png" alt="Map of Nelson, New Zealand" class="w-full h-40 object-cover">
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">123 Tasman Street (Placeholder), Nelson 7010</p>
+          <a href="../contact/ContactLocation.html" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+            <span data-design-text-token="label-lg">Get Directions</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-primary text-on-primary px-page-margin py-gutter-xl flex flex-col gap-gutter-md">
+    <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary">Nelson Masjid</span>
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">123 Tasman Street (Placeholder), Nelson 7010, NZ · Placeholder timings &amp; details.</p>
+    <div class="flex flex-wrap gap-gutter-md pt-gutter-xs border-t border-primary-30">
+      <a href="../prayer-times/PrayerTimes.html" class="font-label text-label-md text-accent">Prayer Times</a>
+      <a href="../about/About.html" class="font-label text-label-md text-primary-95">About</a>
+      <a href="../events/Events.html" class="font-label text-label-md text-primary-95">Events</a>
+      <a href="../contact/ContactLocation.html" class="font-label text-label-md text-primary-95">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobileMenuBtn');
+    const drawer = document.getElementById('mobileMenuDrawer');
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      drawer.hidden = expanded;
+    });
+  </script>
+
+
+</body></html>

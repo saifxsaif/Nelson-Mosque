@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery — Nelson Masjid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#173F35',
+        'muted-sage-green': '#829B87',
+        'warm-ivory': '#F8F6F0',
+        'soft-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'dark-charcoal': '#252A27',
+        'muted-gray-green': '#6C756F',
+        'primary-10': '#002019',
+        'primary-20': '#0D372D',
+        'primary-30': '#274E43',
+        'primary-90': '#C1ECDD',
+        'primary-95': '#E6F0EC',
+        'secondary-90': '#CFE9D3',
+        'secondary-95': '#EBF2EC',
+        'tertiary-95': '#F7EFE2',
+        'neutral-90': '#E4E2DD',
+        'neutral-95': '#F3F1EB',
+        'outline': '#8B928F',
+        'outline-variant': '#DCD9D0',
+        'primary': '#173F35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F0EC',
+        'on-primary-container': '#173F35',
+        'secondary': '#829B87',
+        'on-secondary': '#092012',
+        'secondary-container': '#EBF2EC',
+        'on-secondary-container': '#1F3526',
+        'accent': '#C5A46D',
+        'on-accent': '#271900',
+        'accent-container': '#F7EFE2',
+        'on-accent-container': '#422D01',
+        'surface': '#F8F6F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F1EB',
+        'surface-container': '#EDEAE1',
+        'surface-container-high': '#E4E2DD',
+        'on-surface': '#252A27',
+        'on-surface-variant': '#58605D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#755A2A',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEED8',
+        'on-warning-container': '#271900',
+        'success': '#1F513F',
+        'on-success': '#FFFFFF',
+        'success-container': '#CFE9D3',
+        'on-success-container': '#092012',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '72px',
+        'section-lg': '96px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Desktop Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-accent shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 3L14.5 7.5L19 10L14.5 12.5L12 17L9.5 12.5L5 10L9.5 7.5L12 3Z"></path>
+            <path d="M4 20H20" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-tight">Nelson Masjid</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nelson, Aotearoa NZ</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../home-desktop/HomeDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1"><span data-design-text-token="label-lg">Home</span></a>
+        <a href="../prayer-times/PrayerTimes.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1"><span data-design-text-token="label-lg">Prayer Times</span></a>
+        <a href="../about/About.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1"><span data-design-text-token="label-lg">About</span></a>
+        <a href="../events/Events.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1"><span data-design-text-token="label-lg">Events</span></a>
+        <a href="../gallery/Gallery.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-accent py-1"><span data-design-text-token="label-lg">Gallery</span></a>
+        <a href="../announcements/Announcements.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1"><span data-design-text-token="label-lg">Announcements</span></a>
+        <a href="../contact/ContactLocation.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1"><span data-design-text-token="label-lg">Contact</span></a>
+      </nav>
+
+      <a href="../prayer-times/PrayerTimes.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-20 transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-lg">Prayer Times</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-section-sm flex flex-col gap-gutter-xl">
+    <!-- Header & Collections Filter -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg border-b border-outline-variant pb-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">Photography</span>
+        <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Community &amp; Architecture Gallery</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+          Moments of prayer, Ramadan evenings, Eid gatherings, and quiet architecture. Select any photograph to view full size.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" class="px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">All Collections</button>
+        <button type="button" class="px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-sm">Architecture</button>
+        <button type="button" class="px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-sm">Ramadan &amp; Eid</button>
+        <button type="button" class="px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-sm">Education</button>
+      </div>
+    </section>
+
+    <!-- Masonry-Style Responsive Photography Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+      <button type="button" onclick="openLightbox(&#39;../../images/hero_masjid.jpg&#39;, &#39;Masjid Exterior in Morning Light — Architecture&#39;)" class="md:col-span-8 group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest text-left">
+        <img src="images/image_1.png" alt="Contemporary mosque exterior in morning light" class="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+        <div class="p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Masjid Exterior in Morning Light</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Architecture</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openLightbox(&#39;../../images/gallery_architecture.jpg&#39;, &#39;Sunlit Courtyard Colonnade — Architecture&#39;)" class="md:col-span-4 group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest text-left">
+        <img src="images/image_2.png" alt="Timber colonnade and courtyard" class="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+        <div class="p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Courtyard Colonnade</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Architecture</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openLightbox(&#39;../../images/about_interior.jpg&#39;, &#39;Main Prayer Hall — Architecture&#39;)" class="md:col-span-4 group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest text-left">
+        <img src="images/image_3.png" alt="Main prayer hall interior" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+        <div class="p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Main Prayer Hall</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sanctuary</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openLightbox(&#39;../../images/event_iftar.jpg&#39;, &#39;Ramadan Community Iftar — Ramadan &amp; Eid&#39;)" class="md:col-span-4 group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest text-left">
+        <img src="images/image_4.png" alt="Community iftar dinner" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+        <div class="p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Community Iftar</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ramadan</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openLightbox(&#39;../../images/gallery_quran.jpg&#39;, &#39;Quran Study &amp; Reflection — Education&#39;)" class="md:col-span-4 group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest text-left">
+        <img src="images/image_5.png" alt="Open Quran on timber lectern" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+        <div class="p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Quran Study</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Education</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openLightbox(&#39;../../images/event_eid.jpg&#39;, &#39;Eid Summer Gathering — Ramadan &amp; Eid&#39;)" class="md:col-span-6 group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest text-left">
+        <img src="images/image_6.png" alt="Eid gathering outdoors" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+        <div class="p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Eid Gathering</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Eid</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openLightbox(&#39;../../images/event_youth.jpg&#39;, &#39;Youth Halaqa Circle — Education&#39;)" class="md:col-span-6 group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest text-left">
+        <img src="images/image_7.png" alt="Youth study circle" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+        <div class="p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Youth Mentorship Circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Education</span>
+        </div>
+      </button>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" hidden role="dialog" aria-modal="true" aria-label="Image Lightbox" class="fixed inset-0 z-50 bg-primary-10/90 flex items-center justify-center p-gutter-xl">
+    <div class="max-w-4xl w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-xl flex flex-col">
+      <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+        <span id="lightboxCaption" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Photo</span>
+        <button type="button" onclick="closeLightbox()" aria-label="Close lightbox" class="w-10 h-10 rounded border border-outline-variant inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <img id="lightboxImg" src alt class="w-full max-h-[768px] object-contain bg-primary-10" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+    </div>
+  </div>
+
+  <footer class="bg-primary text-on-primary border-t-2 border-accent/40 mt-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-xl py-section-sm grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-accent text-headline-sm" aria-hidden="true">mosque</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">Nelson Masjid</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">Serving the Muslim community and neighbours across Nelson and Tasman.</p>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-wider mb-1">Navigation</h3>
+        <a href="../home-desktop/HomeDesktop.html" class="font-body text-body-sm text-primary-95">Home</a>
+        <a href="../prayer-times/PrayerTimes.html" class="font-body text-body-sm text-primary-95">Prayer Times</a>
+        <a href="../about/About.html" class="font-body text-body-sm text-primary-95">About</a>
+        <a href="../events/Events.html" class="font-body text-body-sm text-primary-95">Events</a>
+        <a href="../gallery/Gallery.html" class="font-body text-body-sm text-primary-95">Gallery</a>
+        <a href="../announcements/Announcements.html" class="font-body text-body-sm text-primary-95">Announcements</a>
+        <a href="../contact/ContactLocation.html" class="font-body text-body-sm text-primary-95">Contact</a>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-wider mb-1">Visit &amp; Contact</h3>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">123 Tasman Street (Placeholder)<br>Nelson 7010, New Zealand</p>
+      </div>
+      <div class="bg-primary-20 border border-primary-30 rounded-md p-gutter-md flex flex-col gap-gutter-xs self-start">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase tracking-wider">Quick Prayer Access</span>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary">Next: Asr · 05:00 PM*</span>
+        <a href="../prayer-times/PrayerTimes.html" class="font-label text-label-md text-primary-90 hover:underline mt-1">View Schedule →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxImg').alt = caption;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').hidden = false;
+    }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').hidden = true;
+    }
+  </script>
+
+
+</body></html>
