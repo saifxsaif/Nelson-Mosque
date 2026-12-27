@@ -1,21 +1,26 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import type { QueryParams } from "next-sanity";
 import { publicClient } from "./client";
 
 /**
- * Typed, cache-tagged fetch for public content.
+ * Cached, published-only reads for public pages.
  *
- * Each call names the cache tag it belongs to. The revalidation webhook
- * (src/app/api/revalidate) refreshes that tag when Sanity content changes,
- * so visitors see published changes without a redeploy.
+ * Cache Components: data is dynamic by default, so each cached read opts in
+ * with 'use cache', names its cache tag with cacheTag(), and sets a lifetime
+ * with cacheLife(). The revalidation webhook (src/app/api/revalidate) expires
+ * these tags when Sanity content changes (Requirement 5.7).
  *
- * The client is fixed to the published perspective, so drafts cannot be returned.
+ * The client uses perspective "published", so drafts cannot be returned.
  */
 
 export type CacheTag = "site-settings" | "about" | "events" | "announcements" | "gallery";
 
-export function fetchPublished<T>(query: string, tag: CacheTag, params: QueryParams = {}): Promise<T> {
-  return publicClient.fetch<T>(query, params, {
-    next: { tags: [tag] },
-  });
+export async function fetchPublished<T>(query: string, tag: CacheTag, params: QueryParams = {}): Promise<T> {
+  "use cache";
+  cacheTag(tag);
+  // Revalidation expires tags on change. The "cms" profile (next.config.ts)
+  // bounds staleness to 60 seconds if a webhook fails.
+  cacheLife("cms");
+  return publicClient.fetch<T>(query, params);
 }

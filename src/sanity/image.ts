@@ -1,7 +1,7 @@
-import imageUrlBuilder, { type SanityImageSource } from "@sanity/image-url";
+import { createImageUrlBuilder, type SanityImageSource } from "@sanity/image-url";
 import { sanityDataset, sanityProjectId } from "./env";
 
-const builder = imageUrlBuilder({
+const builder = createImageUrlBuilder({
   projectId: sanityProjectId,
   dataset: sanityDataset,
 });

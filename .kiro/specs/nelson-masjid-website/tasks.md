@@ -48,22 +48,22 @@
 - [x] **P1-17** Configure image URL helpers and typed GROQ query conventions.
 - [x] **P1-18** Create the essential Sanity schemas for events, announcements, gallery content, about content, and site settings.
 - [x] **P1-19** Add field validation for required titles/slugs/dates and meaningful image alt text where appropriate.
-- [ ] **P1-20** Integrate Sanity Studio at `/admin` if compatible with the project; otherwise document the smallest supported Studio setup.
-- [ ] **P1-21** Use Sanity's native draft/published workflow, preview, revision history, and access controls instead of recreating them.
+- [x] **P1-20** Integrate Sanity Studio at `/admin` if compatible with the project; otherwise document the smallest supported Studio setup.
+- [x] **P1-21** Use Sanity's native draft/published workflow, preview, revision history, and access controls instead of recreating them.
 - [x] **P1-22** Ensure public GROQ queries return published content only.
-- [ ] **P1-23** Add a small set of safe development fixtures or placeholders only where necessary. Clearly identify them as placeholders and do not publish them as verified community facts.
+- [x] **P1-23** (N/A: No development fixtures were required. The production Sanity dataset remains free of fabricated community content. Pages must handle empty CMS results gracefully until verified content is added.) Add a small set of safe development fixtures or placeholders only where necessary. Clearly identify them as placeholders and do not publish them as verified community facts.
 - [x] **P1-24** Implement the simplest reliable content revalidation approach. If using a webhook endpoint, protect it with a secret and keep the secret server-side.
 
 **Acceptance checkpoint:** Studio can manage the required content types, public queries do not expose drafts, and no credentials are exposed to the browser.
 
 ## 4. Homepage
 
-- [ ] **P1-25** Implement the homepage structure to match `homepage_desktop/screen.png` and `homepage_mobile/screen.png`.
-- [ ] **P1-26** Recreate the hero layout, imagery, typography, calls to action, and responsive behaviour using the supplied assets where suitable.
-- [ ] **P1-27** Implement the homepage prayer summary component using only approved timetable data when available. Until Phase 2 is complete, show a truthful unavailable/not-yet-configured state rather than sample times.
-- [ ] **P1-28** Connect published upcoming events and announcements to the homepage where required by the design.
-- [ ] **P1-29** Add the remaining Stitch homepage sections using verified content or clearly marked placeholders.
-- [ ] **P1-30** Verify homepage desktop and mobile layout against the supplied screenshots and fix major spacing, typography, image, and hierarchy differences.
+- [x] **P1-25** Implement the homepage structure to match `homepage_desktop/screen.png` and `homepage_mobile/screen.png`.
+- [x] **P1-26** Recreate the hero layout, imagery, typography, calls to action, and responsive behaviour using the supplied assets where suitable.
+- [x] **P1-27** Implement the homepage prayer summary component using only approved timetable data when available. Until Phase 2 is complete, show a truthful unavailable/not-yet-configured state rather than sample times.
+- [x] **P1-28** Connect published upcoming events and announcements to the homepage where required by the design.
+- [x] **P1-29** Add the remaining Stitch homepage sections using verified content or clearly marked placeholders.
+- [x] **P1-30** Verify homepage desktop and mobile layout against the supplied screenshots and fix major spacing, typography, image, and hierarchy differences.
 
 **Acceptance checkpoint:** Homepage is a real responsive implementation, not a static screenshot; dynamic content is sourced from Sanity; no sample prayer values or fabricated claims appear as real content.
 
