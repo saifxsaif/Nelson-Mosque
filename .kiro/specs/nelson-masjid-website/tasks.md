@@ -71,9 +71,9 @@
 
 - [x] **P1-31** Implement `/about` using the About Stitch reference and Sanity-managed content.
 - [ ] **P1-32** Implement `/events` with published events, appropriate empty state, and any required basic filtering.
-- [ ] **P1-33** Implement `/events/[slug]` with full event content, metadata, and not-found handling.
+- [x] **P1-33** Implement `/events/[slug]` with full event content, metadata, and not-found handling.
 - [ ] **P1-34** Implement `/announcements` with published announcements and appropriate empty state.
-- [ ] **P1-35** Implement `/announcements/[slug]` with full announcement content, metadata, and not-found handling.
+- [x] **P1-35** Implement `/announcements/[slug]` with full announcement content, metadata, and not-found handling.
 - [x] **P1-36** Implement `/gallery` using the Stitch reference and Sanity-managed images/albums.
 - [x] **P1-37** Implement an accessible gallery lightbox with keyboard close/navigation behaviour where the design requires it.
 - [x] **P1-38** Implement `/contact` using the Contact/Location Stitch reference. Display only confirmed contact/location information.

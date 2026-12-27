@@ -41,9 +41,20 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid signature." }, { status: 401 });
     }
 
-    const tags = TAGS_BY_TYPE[body?._type ?? ""] ?? [];
+    // A delete or unpublish can arrive without a document body, so the type is
+    // unknown. In that case every public content tag is expired. This is the
+    // safe direction: a delete can never leave a removed page cached, and the
+    // cost is one refetch per tag.
+    const tags =
+      body?._type && TAGS_BY_TYPE[body._type]
+        ? TAGS_BY_TYPE[body._type]
+        : Array.from(new Set(Object.values(TAGS_BY_TYPE).flat()));
+
+    // expire: 0 means the next request reads fresh data instead of serving a stale
+    // copy. Unpublished or deleted pages must stop being served at once, so the
+    // stale-while-revalidate profile ("max") is not used here.
     for (const tag of tags) {
-      revalidateTag(tag, "max");
+      revalidateTag(tag, { expire: 0 });
     }
 
     return NextResponse.json({ revalidated: tags });
