@@ -2,12 +2,14 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { fetchPublished } from "./fetch";
 import { homeAnnouncementsQuery, homeUpcomingEventsQuery } from "./queries/homepage";
-import { galleryImagesQuery, siteSettingsQuery } from "./queries";
+import { siteSettingsQuery } from "./queries";
+import { imageUrl } from "./image";
 import { nelsonDateString } from "@/lib/nelson-time";
 import { nelsonDateOf, nelsonMidnightIso } from "@/lib/event-dates";
 import type { SanityImageSource } from "./image";
 import { DEMO_MODE } from "@/demo/config";
-import { DEMO_GALLERY, demoAnnouncements, demoEvents } from "@/demo/fixtures";
+import { demoAnnouncements, demoEvents } from "@/demo/fixtures";
+import { getGalleryImages, type GalleryImage } from "./gallery-data";
 
 /** Homepage shapes for demo announcements (pinned first, newest first, top three). */
 function homeDemoAnnouncements(today: string): HomeAnnouncement[] {
@@ -78,6 +80,24 @@ export type SiteSettings = {
 };
 
 /**
+ * First four published gallery images as lightbox items. Uses the same src and
+ * alt rules as the gallery page. Images without usable alt text are skipped.
+ */
+function toPreviewItems(images: GalleryImage[]) {
+  return images
+    .filter((img) => (img.image?.alt && img.image.alt.trim()) || (img.demoImagePath && img.demoImageAlt))
+    .slice(0, 4)
+    .map((img) => ({
+      id: img._id,
+      src: img.demoImagePath ?? imageUrl(img.image!, 900),
+      alt: img.image?.alt ?? img.demoImageAlt ?? "",
+      title: img.title,
+      caption: img.caption,
+      credit: img.credit,
+    }));
+}
+
+/**
  * Homepage content, read inside one cache boundary with the 60-second cms
  * lifetime. The Nelson date is read here, so the upcoming-events cut-off
  * refreshes with the cache rather than at build time.
@@ -92,7 +112,7 @@ export async function getHomepageContent() {
     fetchPublished<HomeAnnouncement[]>(homeAnnouncementsQuery, "announcements"),
     fetchPublished<HomeEvent[]>(homeUpcomingEventsQuery, "events", { todayStart: nelsonMidnightIso(today) }),
     fetchPublished<SiteSettings | null>(siteSettingsQuery, "site-settings"),
-    fetchPublished<unknown[]>(galleryImagesQuery, "gallery"),
+    getGalleryImages(),
   ]);
 
   // Demo fallback: same rules as the listing modules. CMS content always wins.
@@ -104,6 +124,6 @@ export async function getHomepageContent() {
     announcements: demoAnnouncementList ?? announcements,
     events: demoEventList ?? events,
     settings,
-    galleryCount: gallery.length > 0 || !DEMO_MODE ? gallery.length : DEMO_GALLERY.length,
+    galleryPreview: toPreviewItems(gallery),
   };
 }

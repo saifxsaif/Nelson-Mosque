@@ -38,7 +38,7 @@ export default async function HomePage() {
         <AnnouncementsPreview items={content.announcements} />
         <UpcomingEventsPreview items={content.events} />
         <AboutSection hasContent={false} />
-        <GalleryPreview hasImages={content.galleryCount > 0} />
+        <GalleryPreview items={content.galleryPreview} />
         <VisitSection settings={content.settings} />
       </Container>
     </main>

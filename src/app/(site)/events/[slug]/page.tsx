@@ -65,7 +65,7 @@ export default async function EventDetailPage({ params }: { params: Params }) {
     <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
       <Container className="flex flex-col gap-8 pb-16 pt-12 lg:pt-16">
         <nav aria-label="Breadcrumb" className="text-sm text-on-surface-variant">
-          <Link href="/events" className="font-semibold text-deep-forest-green underline-offset-4 hover:underline">
+          <Link href="/events" className="inline-flex min-h-11 items-center font-semibold text-deep-forest-green underline-offset-4 hover:underline">
             Events
           </Link>
         </nav>

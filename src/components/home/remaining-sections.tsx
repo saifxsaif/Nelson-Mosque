@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Camera, Landmark, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceholderLabel } from "@/components/ui/placeholder-label";
+import { GalleryGrid, type LightboxItem } from "@/components/gallery/lightbox";
 import type { SiteSettings } from "@/sanity/homepage-data";
 
 /**
@@ -52,7 +53,7 @@ export function AboutSection({ hasContent }: { hasContent: boolean }) {
  * Gallery images are published through Sanity; none exist yet, so this shows
  * the empty state.
  */
-export function GalleryPreview({ hasImages }: { hasImages: boolean }) {
+export function GalleryPreview({ items }: { items: LightboxItem[] }) {
   return (
     <section aria-labelledby="home-gallery" className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -70,7 +71,9 @@ export function GalleryPreview({ hasImages }: { hasImages: boolean }) {
           <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>
-      {hasImages ? null : (
+      {items.length > 0 ? (
+        <GalleryGrid items={items} />
+      ) : (
         <div className="flex flex-col items-start gap-3 rounded-lg border border-dashed border-outline bg-surface-container-low p-6 sm:flex-row sm:items-center">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-primary-container">
             <Camera aria-hidden="true" className="size-6 text-primary" />

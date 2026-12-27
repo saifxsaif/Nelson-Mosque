@@ -56,6 +56,23 @@ export function PrayerSummary({ day }: { day: ApprovedPrayerDay | null }) {
  * are not yet published. It never shows a next prayer, a countdown or a time.
  */
 export function PrayerUnavailableHint() {
+  // Demo mode: the illustrative timetable is shown below, so the card explains that
+  // it is not official. No next prayer or countdown is calculated from demo times.
+  if (DEMO_MODE) {
+    return (
+      <div className="flex flex-col gap-3 rounded-lg border border-champagne-gold/40 bg-primary-20 p-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-champagne-gold">Next prayer</p>
+        <p className="font-display text-xl font-semibold text-soft-white">Official timetable coming soon</p>
+        <p className="text-sm leading-6 text-primary-95">
+          The illustrative timetable below is for demonstration only. Approved local prayer times will appear here
+          once verified by the masjid.
+        </p>
+        <div>
+          <PlaceholderLabel>Demo only. Not official prayer times.</PlaceholderLabel>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-champagne-gold/40 bg-primary-20 p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.15em] text-champagne-gold">Next prayer</p>
