@@ -2,9 +2,9 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { fetchPublished } from "./fetch";
 import { homeAnnouncementsQuery, homeUpcomingEventsQuery } from "./queries/homepage";
-import { siteSettingsQuery } from "./queries";
-import { galleryImagesQuery } from "./queries";
+import { galleryImagesQuery, siteSettingsQuery } from "./queries";
 import { nelsonDateString } from "@/lib/nelson-time";
+import { nelsonMidnightIso } from "@/lib/event-dates";
 import type { SanityImageSource } from "./image";
 
 export type HomeAnnouncement = {
@@ -38,23 +38,6 @@ export type SiteSettings = {
 };
 
 /**
- * Start of the current Nelson day as an ISO instant (Pacific/Auckland).
- * Read inside a cached function so the value is computed in a cache boundary,
- * not during an uncached render.
- */
-function nelsonDayStartIso(day: string): string {
-  // Pacific/Auckland offset for this date, derived from the timezone database.
-  const probe = new Date(`${day}T12:00:00Z`);
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Pacific/Auckland",
-    timeZoneName: "longOffset",
-  }).formatToParts(probe);
-  const raw = parts.find((p) => p.type === "timeZoneName")?.value ?? "GMT";
-  const offset = raw.replace("GMT", "") || "+00:00";
-  return new Date(`${day}T00:00:00${offset}`).toISOString();
-}
-
-/**
  * Homepage content, read inside one cache boundary with the 60-second cms
  * lifetime. The Nelson date is read here, so the upcoming-events cut-off
  * refreshes with the cache rather than at build time.
@@ -67,7 +50,7 @@ export async function getHomepageContent() {
   const today = nelsonDateString();
   const [announcements, events, settings, gallery] = await Promise.all([
     fetchPublished<HomeAnnouncement[]>(homeAnnouncementsQuery, "announcements"),
-    fetchPublished<HomeEvent[]>(homeUpcomingEventsQuery, "events", { todayStart: nelsonDayStartIso(today) }),
+    fetchPublished<HomeEvent[]>(homeUpcomingEventsQuery, "events", { todayStart: nelsonMidnightIso(today) }),
     fetchPublished<SiteSettings | null>(siteSettingsQuery, "site-settings"),
     fetchPublished<unknown[]>(galleryImagesQuery, "gallery"),
   ]);

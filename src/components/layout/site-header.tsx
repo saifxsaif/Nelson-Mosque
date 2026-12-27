@@ -1,9 +1,35 @@
 import Link from "next/link";
-import { Clock, Landmark } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { Clock, Landmark, Menu } from "lucide-react";
+import { Suspense } from "react";
+import { PRIMARY_NAV, SITE } from "@/lib/site";
 import { Container } from "@/components/ui/container";
 import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
+
+/** Static fallbacks rendered while the client nav hydrates. Same size, no active state. */
+function DesktopNavFallback() {
+  return (
+    <nav aria-label="Primary" className="hidden lg:block">
+      <ul className="flex items-center gap-6">
+        {PRIMARY_NAV.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="inline-flex min-h-11 items-center border-b-2 border-transparent py-1 text-sm font-semibold text-on-surface-variant">
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function MobileNavFallback() {
+  return (
+    <span aria-hidden="true" className="inline-flex size-11 items-center justify-center rounded-sm border border-outline-variant bg-soft-white text-on-surface lg:hidden">
+      <Menu className="size-5" />
+    </span>
+  );
+}
 
 /**
  * Shared header. Compact 64px bar on mobile, 80px on desktop.
@@ -30,7 +56,9 @@ export function SiteHeader() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <DesktopNav />
+          <Suspense fallback={<DesktopNavFallback />}>
+            <DesktopNav />
+          </Suspense>
           <Link
             href="/prayer-times"
             className="hidden min-h-11 items-center rounded-sm bg-deep-forest-green px-4 text-sm font-semibold text-soft-white transition-colors duration-state-change hover:bg-primary-20 lg:inline-flex"
@@ -44,7 +72,9 @@ export function SiteHeader() {
             <Clock aria-hidden="true" className="size-4" />
             Prayers
           </Link>
-          <MobileNav />
+          <Suspense fallback={<MobileNavFallback />}>
+            <MobileNav />
+          </Suspense>
         </div>
       </Container>
     </header>

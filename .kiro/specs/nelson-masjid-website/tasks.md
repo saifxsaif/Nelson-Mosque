@@ -69,16 +69,16 @@
 
 ## 5. Remaining public pages and route behaviour
 
-- [ ] **P1-31** Implement `/about` using the About Stitch reference and Sanity-managed content.
+- [x] **P1-31** Implement `/about` using the About Stitch reference and Sanity-managed content.
 - [ ] **P1-32** Implement `/events` with published events, appropriate empty state, and any required basic filtering.
 - [ ] **P1-33** Implement `/events/[slug]` with full event content, metadata, and not-found handling.
 - [ ] **P1-34** Implement `/announcements` with published announcements and appropriate empty state.
 - [ ] **P1-35** Implement `/announcements/[slug]` with full announcement content, metadata, and not-found handling.
-- [ ] **P1-36** Implement `/gallery` using the Stitch reference and Sanity-managed images/albums.
-- [ ] **P1-37** Implement an accessible gallery lightbox with keyboard close/navigation behaviour where the design requires it.
-- [ ] **P1-38** Implement `/contact` using the Contact/Location Stitch reference. Display only confirmed contact/location information.
-- [ ] **P1-39** Implement `/prayer-times` page structure using the Stitch reference. Until Phase 2 data is available, show a clear unavailable/not-yet-configured state.
-- [ ] **P1-40** Add consistent loading, empty, error, and not-found states where applicable.
+- [x] **P1-36** Implement `/gallery` using the Stitch reference and Sanity-managed images/albums.
+- [x] **P1-37** Implement an accessible gallery lightbox with keyboard close/navigation behaviour where the design requires it.
+- [x] **P1-38** Implement `/contact` using the Contact/Location Stitch reference. Display only confirmed contact/location information.
+- [x] **P1-39** Implement `/prayer-times` page structure using the Stitch reference. Until Phase 2 data is available, show a clear unavailable/not-yet-configured state.
+- [x] **P1-40** Add consistent loading, empty, error, and not-found states where applicable.
 - [ ] **P1-41** Verify all required routes and navigation links. Confirm detail pages handle unknown slugs correctly.
 
 **Acceptance checkpoint:** All nine required top-level routes and both dynamic detail route patterns exist, render consistently, and do not show fabricated content.
