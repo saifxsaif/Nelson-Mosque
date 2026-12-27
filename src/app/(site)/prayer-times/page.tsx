@@ -3,6 +3,7 @@ import { CalendarClock, Info } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PlaceholderLabel } from "@/components/ui/placeholder-label";
 import { getApprovedPrayerDay, type ApprovedPrayerDay } from "@/lib/prayer-summary";
+import { DEMO_MODE } from "@/demo/config";
 import { formatNelsonDate } from "@/lib/nelson-time";
 import { getTodayNelson } from "@/sanity/today";
 
@@ -67,15 +68,18 @@ export default async function PrayerTimesPage() {
         >
           <div className="flex flex-wrap items-center gap-3">
             <h2 id="timetable-status" className="font-display text-xl font-semibold text-on-surface">
-              {day ? "Approved timetable" : "Timetable not yet published"}
+              {DEMO_MODE && day ? "Illustrative demo timetable" : day ? "Approved timetable" : "Timetable not yet published"}
             </h2>
             {!day && <PlaceholderLabel>No approved timetable</PlaceholderLabel>}
+            {DEMO_MODE && day && <PlaceholderLabel>Not official prayer times</PlaceholderLabel>}
           </div>
           <p className="flex items-start gap-2 text-sm leading-6 text-on-surface-variant">
             <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-            {day
-              ? "Times below are from the masjid's approved timetable."
-              : "No prayer times are shown until the masjid has approved the timetable. Times are never estimated or calculated on this site."}
+            {DEMO_MODE && day
+              ? "Illustrative demo timetable only. These times are not from FiANZ or any verified source and must not be used for prayer."
+              : day
+                ? "Times below are from the masjid's approved timetable."
+                : "No prayer times are shown until the masjid has approved the timetable. Times are never estimated or calculated on this site."}
           </p>
         </section>
 

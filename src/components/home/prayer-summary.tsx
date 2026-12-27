@@ -1,6 +1,7 @@
 import { CalendarClock, Info } from "lucide-react";
 import type { ApprovedPrayerDay } from "@/lib/prayer-summary";
 import { Badge } from "@/components/ui/badge";
+import { DEMO_MODE } from "@/demo/config";
 import { PlaceholderLabel } from "@/components/ui/placeholder-label";
 
 const PRAYER_ROWS: { key: keyof ApprovedPrayerDay; label: string }[] = [
@@ -32,7 +33,11 @@ export function PrayerSummary({ day }: { day: ApprovedPrayerDay | null }) {
         <h2 id="prayer-summary-heading" className="font-display text-xl font-semibold text-on-surface">
           Today&apos;s prayer times
         </h2>
-        <Badge tone="success">Approved by the masjid</Badge>
+        {DEMO_MODE ? (
+          <Badge tone="warning">Illustrative demo timetable. Not official prayer times.</Badge>
+        ) : (
+          <Badge tone="success">Approved by the masjid</Badge>
+        )}
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {rows.map((row) => (

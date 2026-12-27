@@ -10,13 +10,14 @@ import type { ClassifiedEvent } from "@/sanity/events-data";
 
 /** Event card used on the listing. Links to /events/[slug]. */
 export function EventCard({ event }: { event: ClassifiedEvent }) {
-  const imageSrc = event.image ? imageUrl(event.image, 720) : null;
+  const imageSrc = event.image ? imageUrl(event.image, 720) : event.demoImagePath ?? null;
+  const imageAlt = event.image?.alt ?? event.demoImageAlt ?? "";
   return (
     <Card className="flex h-full flex-col overflow-hidden p-0">
       {imageSrc && (
         <Image
           src={imageSrc}
-          alt={event.image?.alt ?? ""}
+          alt={imageAlt}
           width={720}
           height={432}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

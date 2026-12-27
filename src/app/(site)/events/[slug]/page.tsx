@@ -59,7 +59,7 @@ export default async function EventDetailPage({ params }: { params: Params }) {
 
   const today = await getTodayNelson();
   const timing = classifyEvent(event.startsAt, today);
-  const imageSrc = event.image ? imageUrl(event.image, 1200) : null;
+  const imageSrc = event.image ? imageUrl(event.image, 1200) : event.demoImagePath ?? null;
 
   return (
     <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
@@ -122,7 +122,7 @@ export default async function EventDetailPage({ params }: { params: Params }) {
           <div className="overflow-hidden rounded-xl border border-outline-variant">
             <Image
               src={imageSrc}
-              alt={event.image?.alt ?? ""}
+              alt={event.image?.alt ?? event.demoImageAlt ?? ""}
               width={1200}
               height={675}
               sizes="(min-width: 1024px) 1024px, 100vw"

@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { DemoBanner } from "@/components/demo/demo-banner";
 
 /**
  * Public site shell: skip link, header, page content and footer.
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       >
         Skip to main content
       </a>
+      <DemoBanner />
       <SiteHeader />
       <div className="flex flex-1 flex-col">{children}</div>
       <SiteFooter />

@@ -4,8 +4,46 @@ import { fetchPublished } from "./fetch";
 import { homeAnnouncementsQuery, homeUpcomingEventsQuery } from "./queries/homepage";
 import { galleryImagesQuery, siteSettingsQuery } from "./queries";
 import { nelsonDateString } from "@/lib/nelson-time";
-import { nelsonMidnightIso } from "@/lib/event-dates";
+import { nelsonDateOf, nelsonMidnightIso } from "@/lib/event-dates";
 import type { SanityImageSource } from "./image";
+import { DEMO_MODE } from "@/demo/config";
+import { DEMO_GALLERY, demoAnnouncements, demoEvents } from "@/demo/fixtures";
+
+/** Homepage shapes for demo announcements (pinned first, newest first, top three). */
+function homeDemoAnnouncements(today: string): HomeAnnouncement[] {
+  return demoAnnouncements(today)
+    .map((a) => ({
+      _id: a._id,
+      title: a.title,
+      slug: a.slug,
+      summary: a.summary,
+      category: a.category,
+      publishedAt: a.publishedAt,
+      pinned: a.pinned,
+    }))
+    .sort((x, y) => Number(y.pinned) - Number(x.pinned) || y.publishedAt.localeCompare(x.publishedAt))
+    .slice(0, 3);
+}
+
+/** Homepage shapes for upcoming demo events (on or after today, soonest first, top three). */
+function homeDemoEvents(today: string): HomeEvent[] {
+  return demoEvents(today)
+    .filter((e) => nelsonDateOf(e.startsAt) !== null && (nelsonDateOf(e.startsAt) as string) >= today)
+    .sort((x, y) => x.startsAt.localeCompare(y.startsAt))
+    .slice(0, 3)
+    .map((e) => ({
+      _id: e._id,
+      title: e.title,
+      slug: e.slug,
+      summary: e.summary,
+      category: e.category,
+      startsAt: e.startsAt,
+      location: e.location,
+      image: null,
+      demoImagePath: e.imagePath,
+      demoImageAlt: e.imageAlt,
+    })) as HomeEvent[];
+}
 
 export type HomeAnnouncement = {
   _id: string;
@@ -26,6 +64,8 @@ export type HomeEvent = {
   startsAt: string;
   location: string | null;
   image: (SanityImageSource & { alt?: string }) | null;
+  demoImagePath?: string;
+  demoImageAlt?: string;
 };
 
 export type SiteSettings = {
@@ -55,5 +95,15 @@ export async function getHomepageContent() {
     fetchPublished<unknown[]>(galleryImagesQuery, "gallery"),
   ]);
 
-  return { today, announcements, events, settings, galleryCount: gallery.length };
+  // Demo fallback: same rules as the listing modules. CMS content always wins.
+  const demoAnnouncementList = DEMO_MODE && announcements.length === 0 ? homeDemoAnnouncements(today) : null;
+  const demoEventList = DEMO_MODE && events.length === 0 ? homeDemoEvents(today) : null;
+
+  return {
+    today,
+    announcements: demoAnnouncementList ?? announcements,
+    events: demoEventList ?? events,
+    settings,
+    galleryCount: gallery.length > 0 || !DEMO_MODE ? gallery.length : DEMO_GALLERY.length,
+  };
 }

@@ -3,6 +3,9 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { PortableTextBlock } from "@portabletext/types";
 import { fetchPublished } from "./fetch";
 import { announcementBySlugQuery, announcementsQuery } from "./queries";
+import { nelsonDateString } from "@/lib/nelson-time";
+import { DEMO_MODE } from "@/demo/config";
+import { demoAnnouncements } from "@/demo/fixtures";
 
 export type AnnouncementSummary = {
   _id: string;
@@ -24,7 +27,17 @@ export async function getAnnouncementListing(): Promise<AnnouncementSummary[]> {
   "use cache";
   cacheTag("announcements");
   cacheLife("cms");
-  return fetchPublished<AnnouncementSummary[]>(announcementsQuery, "announcements");
+  const cms = await fetchPublished<AnnouncementSummary[]>(announcementsQuery, "announcements");
+  if (cms.length > 0 || !DEMO_MODE) return cms;
+  return demoAnnouncements(nelsonDateString()).map((a) => ({
+    _id: a._id,
+    title: a.title,
+    slug: a.slug,
+    summary: a.summary,
+    category: a.category,
+    publishedAt: a.publishedAt,
+    pinned: a.pinned,
+  }));
 }
 
 /** One published announcement by slug, or null (rendered as 404 by the page). */
@@ -32,5 +45,8 @@ export async function getAnnouncementBySlug(slug: string): Promise<AnnouncementD
   "use cache";
   cacheTag("announcements");
   cacheLife("cms");
-  return fetchPublished<AnnouncementDetail | null>(announcementBySlugQuery, "announcements", { slug });
+  const cms = await fetchPublished<AnnouncementDetail | null>(announcementBySlugQuery, "announcements", { slug });
+  if (cms || !DEMO_MODE) return cms;
+  const match = demoAnnouncements(nelsonDateString()).find((a) => a.slug === slug);
+  return match ?? null;
 }

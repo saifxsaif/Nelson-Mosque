@@ -6,6 +6,25 @@ import { eventBySlugQuery, eventsQuery } from "./queries";
 import type { SanityImageSource } from "./image";
 import { nelsonDateString } from "@/lib/nelson-time";
 import { classifyEvent, type EventTiming } from "@/lib/event-dates";
+import { DEMO_MODE } from "@/demo/config";
+import { demoEvents } from "@/demo/fixtures";
+
+/** Demo events in the same shape as CMS events. Demo images use a static path. */
+function demoEventSummaries(today: string): EventSummary[] {
+  return demoEvents(today).map((e) => ({
+    _id: e._id,
+    title: e.title,
+    slug: e.slug,
+    summary: e.summary,
+    category: e.category,
+    startsAt: e.startsAt,
+    endsAt: e.endsAt,
+    location: e.location,
+    image: null,
+    demoImagePath: e.imagePath,
+    demoImageAlt: e.imageAlt,
+  }));
+}
 
 export type EventSummary = {
   _id: string;
@@ -17,6 +36,9 @@ export type EventSummary = {
   endsAt: string | null;
   location: string | null;
   image: (SanityImageSource & { alt?: string }) | null;
+  /** Set only for demo events. Real events use the Sanity image field above. */
+  demoImagePath?: string;
+  demoImageAlt?: string;
 };
 
 export type EventDetail = EventSummary & { body: PortableTextBlock[] | null };
@@ -36,9 +58,11 @@ export async function getEventListing(): Promise<{ today: string; events: Classi
 
   const today = nelsonDateString();
   const events = await fetchPublished<EventSummary[]>(eventsQuery, "events");
+  // Demo events appear only when the CMS has none and demo mode is on.
+  const source = events.length > 0 || !DEMO_MODE ? events : demoEventSummaries(today);
   return {
     today,
-    events: events.map((event) => ({ ...event, timing: classifyEvent(event.startsAt, today) })),
+    events: source.map((event) => ({ ...event, timing: classifyEvent(event.startsAt, today) })),
   };
 }
 
@@ -47,5 +71,13 @@ export async function getEventBySlug(slug: string): Promise<EventDetail | null> 
   "use cache";
   cacheTag("events");
   cacheLife("cms");
-  return fetchPublished<EventDetail | null>(eventBySlugQuery, "events", { slug });
+  const cms = await fetchPublished<EventDetail | null>(eventBySlugQuery, "events", { slug });
+  if (cms || !DEMO_MODE) return cms;
+  const today = nelsonDateString();
+  const match = demoEvents(today).find((e) => e.slug === slug);
+  if (!match) return null;
+  return {
+    ...demoEventSummaries(today).find((s) => s.slug === slug)!,
+    body: match.body,
+  } as EventDetail;
 }

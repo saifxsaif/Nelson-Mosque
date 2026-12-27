@@ -96,7 +96,8 @@ export function UpcomingEventsPreview({ items }: { items: HomeEvent[] }) {
       ) : (
         <ul className="grid gap-4 md:grid-cols-3">
           {items.map((item) => {
-            const imageSrc = item.image ? imageUrl(item.image, 720) : null;
+            const imageSrc = item.image ? imageUrl(item.image, 720) : (item.demoImagePath ?? null);
+            const imageAlt = item.image?.alt ?? item.demoImageAlt ?? "";
             return (
               <li key={item._id}>
                 <Card tone="default" className="flex h-full flex-col overflow-hidden p-0">
@@ -105,7 +106,7 @@ export function UpcomingEventsPreview({ items }: { items: HomeEvent[] }) {
                     // Alt text comes from the CMS field, which is required on upload.
                     <Image
                       src={imageSrc}
-                      alt={item.image?.alt ?? ""}
+                      alt={imageAlt}
                       width={720}
                       height={432}
                       sizes="(min-width: 768px) 33vw, 100vw"

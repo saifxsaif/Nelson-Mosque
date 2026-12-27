@@ -53,16 +53,23 @@ async function GalleryBody({ searchParams }: { searchParams: SearchParams }) {
   const collection = COLLECTIONS.find((c) => c.value === raw)?.value;
 
   const all = await getGalleryImages();
-  const publishable = all.filter((img) => img.image && img.image.alt && img.image.alt.trim().length > 0);
+  // Real images need an asset and alt text. Demo images need a path and alt text.
+  const publishable = all.filter(
+    (img) =>
+      (img.image && img.image.alt && img.image.alt.trim().length > 0) ||
+      (img.demoImagePath && img.demoImageAlt),
+  );
   const visible = collection ? publishable.filter((img) => img.collection === collection) : publishable;
 
   const items: LightboxItem[] = [];
   for (const img of visible) {
-    if (!img.image) continue;
+    const src = img.image ? imageUrl(img.image, 1200) : img.demoImagePath;
+    const alt = img.image?.alt ?? img.demoImageAlt ?? "";
+    if (!src) continue;
     items.push({
       id: img._id,
-      src: imageUrl(img.image, 1200),
-      alt: img.image.alt ?? "",
+      src,
+      alt,
       title: img.title,
       caption: img.caption,
       credit: img.credit,

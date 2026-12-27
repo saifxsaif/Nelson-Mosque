@@ -6,6 +6,9 @@
  * unavailable state. No values are calculated, estimated or copied from the
  * Stitch prototype (Requirements 6.8, 7.10).
  */
+import { DEMO_MODE } from "@/demo/config";
+import { DEMO_PRAYER_DAY } from "@/demo/fixtures";
+
 export type ApprovedPrayerDay = {
   /** Nelson calendar date, YYYY-MM-DD. */
   date: string;
@@ -25,7 +28,9 @@ export type ApprovedPrayerDay = {
  */
 export async function getApprovedPrayerDay(nelsonDate: string): Promise<ApprovedPrayerDay | null> {
   // Phase 2 will look up the approved record for nelsonDate. Until then there is no
-  // approved source, so no date can match.
+  // approved source. In demo mode an illustrative day is returned, clearly labelled
+  // by the UI. It is never presented as an approved or official timetable.
   void nelsonDate;
-  return null;
+  if (!DEMO_MODE) return null;
+  return { date: nelsonDate, ...DEMO_PRAYER_DAY };
 }
