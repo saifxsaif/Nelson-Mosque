@@ -44,7 +44,12 @@ export async function getPublishedPrayerDay(nelsonDate: string): Promise<Approve
   cacheLife("cms");
 
   const [year, month] = nelsonDate.split("-").map(Number);
-  const timetable = await fetchPublished<StoredTimetable>(publishedTimetableQuery, "prayer-timetable", { year, month });
+  const timetable = await fetchPublished<StoredTimetable>(
+    publishedTimetableQuery,
+    "prayer-timetable",
+    { year, month },
+    { fresh: true },
+  );
   const day = timetable?.days.find((d) => d.date === nelsonDate);
   if (day) {
     return {

@@ -18,3 +18,20 @@ export const publicClient = createClient({
   useCdn: true,
   perspective: "published",
 });
+
+/**
+ * Same published-only client, but reads the uncached API host.
+ *
+ * The Sanity CDN can lag a fresh write by several seconds. The revalidation
+ * webhook re-reads the page right after a write, so a lagging CDN returns null
+ * and Next caches that null. Prayer timetable reads use this client so a publish,
+ * update or unpublish is visible as soon as the webhook expires the tag.
+ * Drafts remain excluded by perspective "published".
+ */
+export const publicFreshClient = createClient({
+  projectId: sanityProjectId,
+  dataset: sanityDataset,
+  apiVersion: sanityApiVersion,
+  useCdn: false,
+  perspective: "published",
+});

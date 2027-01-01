@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { QueryParams } from "next-sanity";
-import { publicClient } from "./client";
+import { publicClient, publicFreshClient } from "./client";
 
 /**
  * Cached, published-only reads for public pages.
@@ -16,11 +16,19 @@ import { publicClient } from "./client";
 
 export type CacheTag = "site-settings" | "about" | "events" | "announcements" | "gallery" | "prayer-timetable";
 
-export async function fetchPublished<T>(query: string, tag: CacheTag, params: QueryParams = {}): Promise<T> {
+export async function fetchPublished<T>(
+  query: string,
+  tag: CacheTag,
+  params: QueryParams = {},
+  options: { fresh?: boolean } = {},
+): Promise<T> {
   "use cache";
   cacheTag(tag);
   // Revalidation expires tags on change. The "cms" profile (next.config.ts)
   // bounds staleness to 60 seconds if a webhook fails.
   cacheLife("cms");
-  return publicClient.fetch<T>(query, params);
+  // `fresh` reads the uncached API host, so a write is visible as soon as the
+  // webhook re-reads it. Used for prayer timetable reads only.
+  const client = options.fresh ? publicFreshClient : publicClient;
+  return client.fetch<T>(query, params);
 }
