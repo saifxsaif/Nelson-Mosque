@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Button } from "@/components/ui/button";
@@ -6,11 +7,11 @@ import { Container } from "@/components/ui/container";
 import { PlaceholderLabel } from "@/components/ui/placeholder-label";
 import { getSiteSettings } from "@/sanity/site-settings-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact and location",
   description: "Contact details, visiting information and directions for Nelson Masjid.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 /**
  * Contact and location. Each value is shown only when the masjid has confirmed

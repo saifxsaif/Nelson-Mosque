@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { AnnouncementsPreview, UpcomingEventsPreview } from "@/components/home/content-previews";
 import { Hero } from "@/components/home/hero";
 import { Suspense } from "react";
@@ -9,16 +10,13 @@ import { Container } from "@/components/ui/container";
 import { SITE } from "@/lib/site";
 import { getHomepageContent } from "@/sanity/homepage-data";
 
-export const metadata: Metadata = {
-  title: `${SITE.brandName} | ${SITE.formalName}`,
+export const metadata: Metadata = buildPageMetadata({
+  // The root layout template adds "| Nelson Masjid" after a page title, so the
+  // homepage uses the formal name alone to avoid a doubled brand.
+  title: SITE.formalName,
   description: SITE.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: `${SITE.brandName} | ${SITE.formalName}`,
-    description: SITE.description,
-    url: "/",
-  },
-};
+  path: "/",
+});
 
 /**
  * Homepage. Section order follows Requirement 3 and the Stitch reference:

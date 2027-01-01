@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { AnnouncementCard } from "@/components/announcements/announcement-card";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/page-states";
 import { getAnnouncementListing } from "@/sanity/announcements-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Announcements",
   description: "Published notices and updates from Nelson Masjid.",
-  alternates: { canonical: "/announcements" },
-};
+  path: "/announcements",
+});
 
 /**
  * Announcements listing.

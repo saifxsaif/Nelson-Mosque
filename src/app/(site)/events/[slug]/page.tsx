@@ -7,6 +7,7 @@ import { RichText } from "@/components/content/portable-text";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { categoryLabel } from "@/lib/event-categories";
 import { classifyEvent } from "@/lib/event-dates";
 import { formatNelsonDate } from "@/lib/nelson-time";
@@ -33,16 +34,33 @@ export const ensureStatic = "navigation";
 
 type Params = Promise<{ slug: string }>;
 
-/** Event metadata. Unknown slugs get a neutral title; the page itself returns 404. */
+/**
+ * Event metadata, from the published event only.
+ *
+ * Unknown, draft or unpublished slugs get a neutral noindex title and no
+ * description, and the page itself returns 404. A real CMS image is used for
+ * social sharing only when the event has one. Demo images are never used here.
+ */
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === RESERVED_PLACEHOLDER_SLUG) {
+    return buildPageMetadata({ title: "Event not found", description: "This event could not be found.", path: "/events", index: false });
+  }
   const event = await getEventBySlug(slug);
-  if (!event) return { title: "Event not found" };
-  return {
+  if (!event) {
+    return buildPageMetadata({ title: "Event not found", description: "This event could not be found.", path: "/events", index: false });
+  }
+  const path = `/events/${event.slug}`;
+  const image = event.image
+    ? { url: imageUrl(event.image, 1200), alt: event.image.alt ?? event.title }
+    : null;
+  return buildPageMetadata({
     title: event.title,
     description: event.summary ?? undefined,
-    alternates: { canonical: `/events/${event.slug}` },
-  };
+    path,
+    image,
+    type: "article",
+  });
 }
 
 /**

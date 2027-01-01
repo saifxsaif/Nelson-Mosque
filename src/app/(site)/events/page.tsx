@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { Suspense } from "react";
 import { EventCard } from "@/components/events/event-card";
@@ -7,11 +8,11 @@ import { EmptyState, LoadingState } from "@/components/ui/page-states";
 import { EVENT_CATEGORIES, isEventCategory } from "@/lib/event-categories";
 import { getEventListing, type ClassifiedEvent } from "@/sanity/events-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Events",
   description: "Upcoming and past community events at Nelson Masjid.",
-  alternates: { canonical: "/events" },
-};
+  path: "/events",
+});
 
 type SearchParams = Promise<{ category?: string | string[] }>;
 

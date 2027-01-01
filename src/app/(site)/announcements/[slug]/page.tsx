@@ -6,6 +6,7 @@ import { RichText } from "@/components/content/portable-text";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { categoryLabel } from "@/lib/announcement-categories";
 import { formatNelsonDate } from "@/lib/nelson-time";
 import { getAnnouncementBySlug } from "@/sanity/announcements-data";
@@ -33,15 +34,26 @@ function safeContactHref(value: string | null): string | null {
   return /^(https:\/\/|mailto:)/i.test(value) ? value : null;
 }
 
+/**
+ * Announcement metadata, from the published announcement only. Announcements have
+ * no image field, so no social image is set. Unknown or reserved slugs get a
+ * neutral noindex title, and the page returns 404.
+ */
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === RESERVED_PLACEHOLDER_SLUG) {
+    return buildPageMetadata({ title: "Notice not found", description: "This notice could not be found.", path: "/announcements", index: false });
+  }
   const item = await getAnnouncementBySlug(slug);
-  if (!item) return { title: "Notice not found" };
-  return {
+  if (!item) {
+    return buildPageMetadata({ title: "Notice not found", description: "This notice could not be found.", path: "/announcements", index: false });
+  }
+  return buildPageMetadata({
     title: item.title,
     description: item.summary ?? undefined,
-    alternates: { canonical: `/announcements/${item.slug}` },
-  };
+    path: `/announcements/${item.slug}`,
+    type: "article",
+  });
 }
 
 /**

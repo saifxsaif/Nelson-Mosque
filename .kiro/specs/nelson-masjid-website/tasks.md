@@ -79,14 +79,14 @@
 - [x] **P1-38** Implement `/contact` using the Contact/Location Stitch reference. Display only confirmed contact/location information.
 - [x] **P1-39** Implement `/prayer-times` page structure using the Stitch reference. Until Phase 2 data is available, show a clear unavailable/not-yet-configured state.
 - [x] **P1-40** Add consistent loading, empty, error, and not-found states where applicable.
-- [ ] **P1-41** Verify all required routes and navigation links. Confirm detail pages handle unknown slugs correctly.
+- [x] **P1-41** Verify all required routes and navigation links. Confirm detail pages handle unknown slugs correctly.
 
 **Acceptance checkpoint:** All nine required top-level routes and both dynamic detail route patterns exist, render consistently, and do not show fabricated content.
 
 ## 6. Phase 1 quality, SEO, and deployment foundation
 
-- [ ] **P1-42** Add page-specific titles/descriptions and social metadata.
-- [ ] **P1-43** Configure sitemap and robots rules.
+- [x] **P1-42** Add page-specific titles/descriptions and social metadata.
+- [x] **P1-43** Configure sitemap and robots rules.
 - [ ] **P1-44** Check semantic HTML, heading order, keyboard access, focus visibility, form labels, image alt text, and contrast.
 - [ ] **P1-45** Optimize supplied imagery with Next.js/Sanity image tooling; avoid unnecessary client-side JavaScript.
 - [ ] **P1-46** Test responsive layouts at representative desktop, tablet, and mobile widths.

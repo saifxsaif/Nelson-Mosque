@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/container";
 import { PrayerDailySection } from "./daily-section";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Prayer times",
   description: "Daily and monthly prayer times for Nelson, as approved by the masjid.",
-  alternates: { canonical: "/prayer-times" },
-};
+  path: "/prayer-times",
+});
 
 /**
  * Prayer times page.

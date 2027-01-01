@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { Suspense } from "react";
 import { GalleryGrid, type LightboxItem } from "@/components/gallery/lightbox";
@@ -7,11 +8,11 @@ import { EmptyState, LoadingState } from "@/components/ui/page-states";
 import { getGalleryImages } from "@/sanity/gallery-data";
 import { imageUrl } from "@/sanity/image";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Gallery",
   description: "Photographs from Nelson Masjid and its community.",
-  alternates: { canonical: "/gallery" },
-};
+  path: "/gallery",
+});
 
 const COLLECTIONS = [
   { value: "architecture", label: "Architecture" },

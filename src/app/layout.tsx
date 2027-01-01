@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Playfair_Display, Red_Hat_Mono } from "next/font/google";
 import { SITE } from "@/lib/site";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -22,11 +23,32 @@ const redHatMono = Red_Hat_Mono({
 });
 
 export const metadata: Metadata = {
+  // Resolves relative canonical and Open Graph URLs to the canonical origin.
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: `${SITE.brandName} | ${SITE.formalName}`,
     template: `%s | ${SITE.brandName}`,
   },
   description: SITE.description,
+  applicationName: SITE.brandName,
+  openGraph: {
+    siteName: SITE.brandName,
+    locale: "en_NZ",
+    type: "website",
+    title: {
+      default: `${SITE.brandName} | ${SITE.formalName}`,
+      template: `%s | ${SITE.brandName}`,
+    },
+    description: SITE.description,
+  },
+  twitter: {
+    card: "summary",
+    title: {
+      default: `${SITE.brandName} | ${SITE.formalName}`,
+      template: `%s | ${SITE.brandName}`,
+    },
+    description: SITE.description,
+  },
 };
 
 /**

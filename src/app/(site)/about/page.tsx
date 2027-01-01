@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { Building2, HandHeart, Heart, Landmark, Sparkles } from "lucide-react";
 import { RichText } from "@/components/content/portable-text";
 import { Button } from "@/components/ui/button";
@@ -7,11 +8,11 @@ import { EmptyState } from "@/components/ui/page-states";
 import { SITE } from "@/lib/site";
 import { getAboutPage, type AboutItem } from "@/sanity/about-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description: `About ${SITE.brandName}, the ${SITE.formalName} in Nelson, Aotearoa New Zealand.`,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 /**
  * About page. Section order follows Requirement 4.1: introduction, mission,
