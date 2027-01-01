@@ -1,7 +1,8 @@
 import "server-only";
 import { createClient, type SanityClient } from "next-sanity";
 import { sanityApiVersion, sanityDataset, sanityProjectId } from "./env";
-import { buildDraftDocument, isDraftWriteAllowed, type ImportPlan } from "@/lib/prayer-import/plan";
+import type { ImportPlan } from "@/lib/prayer-import/plan";
+import { writeDraft } from "@/lib/prayer-import/sanity-draft";
 
 /**
  * Writes an import plan to Sanity as a draft. This is the only code that writes
@@ -33,21 +34,6 @@ export function createWriteClient(token: string | undefined): SanityClient | nul
  * Creates or replaces the draft described by a plan. Only `drafts.` IDs are
  * written. A plan that is not a write is refused, so nothing reaches Sanity.
  */
-export async function writeDraftFromPlan(
-  client: Pick<SanityClient, "createOrReplace">,
-  plan: ImportPlan,
-  meta: { year: number; month: number; importedAt: string; sourceUrl: string },
-): Promise<WriteResult> {
-  if (plan.action !== "write") {
-    return { ok: false, reason: plan.reason };
-  }
-  if (!isDraftWriteAllowed(plan.documentId)) {
-    // Defence in depth: the plan already guarantees this, but a published write must never happen here.
-    return { ok: false, reason: "Refused: the import would write to a published document." };
-  }
-
-  const document = buildDraftDocument(plan, meta);
-
-  await client.createOrReplace(document);
-  return { ok: true, documentId: plan.documentId, dayCount: plan.days.length };
+export async function writeDraftFromPlan(client: Pick<SanityClient, "createOrReplace">, plan: ImportPlan, meta: { year: number; month: number; importedAt: string; sourceUrl: string }): Promise<WriteResult> {
+  return writeDraft(client, plan, meta);
 }
