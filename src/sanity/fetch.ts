@@ -14,7 +14,7 @@ import { publicClient } from "./client";
  * The client uses perspective "published", so drafts cannot be returned.
  */
 
-export type CacheTag = "site-settings" | "about" | "events" | "announcements" | "gallery";
+export type CacheTag = "site-settings" | "about" | "events" | "announcements" | "gallery" | "prayer-timetable";
 
 export async function fetchPublished<T>(query: string, tag: CacheTag, params: QueryParams = {}): Promise<T> {
   "use cache";

@@ -26,6 +26,7 @@ const TAGS_BY_TYPE: Record<string, string[]> = {
   event: ["events"],
   announcement: ["announcements"],
   galleryImage: ["gallery"],
+  prayerTimetable: ["prayer-timetable"],
 };
 
 export async function POST(request: NextRequest) {

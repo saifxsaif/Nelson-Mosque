@@ -31,7 +31,7 @@ export default async function HomePage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
-      <Hero nextPrayerSlot={<PrayerUnavailableHint />} />
+      <Hero nextPrayerSlot={<PrayerUnavailableHint day={prayerDay} />} />
 
       <Container className="flex flex-col gap-16 py-16 lg:gap-24 lg:py-24">
         <PrayerSummary day={prayerDay} />

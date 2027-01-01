@@ -33,7 +33,7 @@ export function PrayerSummary({ day }: { day: ApprovedPrayerDay | null }) {
         <h2 id="prayer-summary-heading" className="font-display text-xl font-semibold text-on-surface">
           Today&apos;s prayer times
         </h2>
-        {DEMO_MODE ? (
+        {day.source === "demo" ? (
           <Badge tone="warning">Illustrative demo timetable. Not official prayer times.</Badge>
         ) : (
           <Badge tone="success">Approved by the masjid</Badge>
@@ -55,7 +55,20 @@ export function PrayerSummary({ day }: { day: ApprovedPrayerDay | null }) {
  * Compact hero card. Without an approved timetable it states that prayer times
  * are not yet published. It never shows a next prayer, a countdown or a time.
  */
-export function PrayerUnavailableHint() {
+export function PrayerUnavailableHint({ day = null }: { day?: ApprovedPrayerDay | null }) {
+  // Approved timetable available: the full table is shown below. This card makes no
+  // next-prayer or countdown claim, because the source does not supply a live clock.
+  if (day?.source === "approved") {
+    return (
+      <div className="flex flex-col gap-3 rounded-lg border border-champagne-gold/40 bg-primary-20 p-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-champagne-gold">Prayer times</p>
+        <p className="font-display text-xl font-semibold text-soft-white">Approved timetable for today</p>
+        <p className="text-sm leading-6 text-primary-95">
+          Today&apos;s times from the masjid&apos;s approved timetable are shown below.
+        </p>
+      </div>
+    );
+  }
   // Demo mode: the illustrative timetable is shown below, so the card explains that
   // it is not official. No next prayer or countdown is calculated from demo times.
   if (DEMO_MODE) {
