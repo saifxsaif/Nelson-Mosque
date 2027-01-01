@@ -72,7 +72,7 @@
 - [x] **P1-31** Implement `/about` using the About Stitch reference and Sanity-managed content.
 - [ ] **P1-32** Implement `/events` with published events, appropriate empty state, and any required basic filtering.
 - [x] **P1-33** Implement `/events/[slug]` with full event content, metadata, and not-found handling.
-- [ ] **P1-34** Implement `/announcements` with published announcements and appropriate empty state.
+- [x] **P1-34** Implement `/announcements` with published announcements and appropriate empty state.
 - [x] **P1-35** Implement `/announcements/[slug]` with full announcement content, metadata, and not-found handling.
 - [x] **P1-36** Implement `/gallery` using the Stitch reference and Sanity-managed images/albums.
 - [x] **P1-37** Implement an accessible gallery lightbox with keyboard close/navigation behaviour where the design requires it.
@@ -90,7 +90,7 @@
 - [ ] **P1-44** Check semantic HTML, heading order, keyboard access, focus visibility, form labels, image alt text, and contrast.
 - [ ] **P1-45** Optimize supplied imagery with Next.js/Sanity image tooling; avoid unnecessary client-side JavaScript.
 - [ ] **P1-46** Test responsive layouts at representative desktop, tablet, and mobile widths.
-- [ ] **P1-47** Run lint/type checks and a production build. Fix issues introduced by this phase.
+- [x] **P1-47** Run lint/type checks and a production build. Fix issues introduced by this phase.
 - [ ] **P1-48** Connect the GitHub repository to Vercel and configure only the required environment variables.
 - [ ] **P1-49** Deploy a preview/foundation build to Vercel and verify the required routes and Sanity connectivity.
 - [ ] **P1-50** Document local setup, environment variables, Sanity Studio access, and deployment steps in concise project documentation.
@@ -112,31 +112,31 @@ Do not start this phase until Phase 1 is stable. Do not let prayer ingestion blo
 
 ## 7. FiANZ source investigation
 
-- [ ] **P2-01** Inspect the official FiANZ prayer-times page: https://fianz.com/prayer-times/
-- [ ] **P2-02** Determine how the timetable is rendered and whether location/month selection is required.
-- [ ] **P2-03** Identify whether FiANZ provides a documented, downloadable, or machine-readable data source.
-- [ ] **P2-04** Review applicable access restrictions, terms, and robots guidance before considering automated retrieval.
-- [ ] **P2-05** Document the observed source structure, fields, limitations, and update evidence. Do not invent an API endpoint or assume a publication cadence.
-- [ ] **P2-06** Decide whether reliable and permitted automation is possible. If not, use a manual import workflow.
+- [x] **P2-01** Inspect the official FiANZ prayer-times page: https://fianz.com/prayer-times/
+- [x] **P2-02** Determine how the timetable is rendered and whether location/month selection is required.
+- [x] **P2-03** Identify whether FiANZ provides a documented, downloadable, or machine-readable data source.
+- [x] **P2-04** Review applicable access restrictions, terms, and robots guidance before considering automated retrieval.
+- [x] **P2-05** Document the observed source structure, fields, limitations, and update evidence. Do not invent an API endpoint or assume a publication cadence.
+- [x] **P2-06** Decide whether reliable and permitted automation is possible. If not, use a manual import workflow.
 
 ## 8. Timetable data contract and validation
 
-- [ ] **P2-07** Define a typed timetable contract matching the actual verified FiANZ fields.
-- [ ] **P2-08** Preserve Adhan and Iqama separately only when the source explicitly supplies both.
-- [ ] **P2-09** Validate month/date coverage, prayer names, time formats, duplicates, missing values, and timezone assumptions.
+- [x] **P2-07** Define a typed timetable contract matching the actual verified FiANZ fields.
+- [x] **P2-08** Preserve Adhan and Iqama separately only when the source explicitly supplies both.
+- [x] **P2-09** Validate month/date coverage, prayer names, time formats, duplicates, missing values, and timezone assumptions.
 - [ ] **P2-10** Store source URL/name, import timestamp, last verified timestamp, and approval status with each imported timetable.
-- [ ] **P2-11** Ensure timetable dates/times are interpreted in `Pacific/Auckland`, including daylight-saving transitions.
-- [ ] **P2-12** Add tests for valid imports and malformed, incomplete, duplicate, or stale input.
+- [x] **P2-11** Ensure timetable dates/times are interpreted in `Pacific/Auckland`, including daylight-saving transitions.
+- [x] **P2-12** Add tests for valid imports and malformed, incomplete, duplicate, or stale input.
 
 ## 9. Import, approval, and public display
 
-- [ ] **P2-13** Implement the permitted importer or documented manual upload path, keeping it independent from frontend components.
-- [ ] **P2-14** Import new timetable data into a Sanity draft or otherwise non-public state.
-- [ ] **P2-15** Provide a staff review/approval step before publishing imported data.
-- [ ] **P2-16** Prevent unapproved or invalid timetables from replacing the last approved timetable.
-- [ ] **P2-17** Preserve the previous approved timetable when an import fails.
+- [x] **P2-13** Implement the permitted importer or documented manual upload path, keeping it independent from frontend components.
+- [x] **P2-14** Import new timetable data into a Sanity draft or otherwise non-public state.
+- [x] **P2-15** Provide a staff review/approval step before publishing imported data.
+- [x] **P2-16** Prevent unapproved or invalid timetables from replacing the last approved timetable.
+- [x] **P2-17** Preserve the previous approved timetable when an import fails.
 - [ ] **P2-18** Display the approved timetable on `/prayer-times` with daily/monthly views required by the requirements.
-- [ ] **P2-19** Connect the homepage prayer summary to the approved timetable.
+- [x] **P2-19** Connect the homepage prayer summary to the approved timetable.
 - [ ] **P2-20** Display a clear stale/unavailable status when data cannot be verified; never calculate or invent fallback values.
 - [ ] **P2-21** Document the staff import/review/publish procedure and failure recovery.
 
