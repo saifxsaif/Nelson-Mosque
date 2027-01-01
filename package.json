@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/prayer-import/parse.test.ts tests/prayer-import/validate.test.ts tests/prayer-import/plan.test.ts tests/prayer-import/run.test.ts tests/prayer-import/command.test.ts",
+    "test": "node --test tests/prayer-import/parse.test.ts tests/prayer-import/validate.test.ts tests/prayer-import/plan.test.ts tests/prayer-import/run.test.ts tests/prayer-import/command.test.ts tests/nelson-time.test.ts",
     "typecheck:tests": "tsc -p tsconfig.test.json --noEmit",
     "prayer:import": "node --no-warnings --env-file-if-exists=.env.local scripts/prayer-import.ts"
   },
