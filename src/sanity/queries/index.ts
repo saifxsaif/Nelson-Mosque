@@ -30,9 +30,14 @@ export const eventBySlugQuery = groq`
   }
 `;
 
+/*
+ * Listing query. `body` is included so the selected-notice reading panel can
+ * show the chosen announcement without navigating away. Only published
+ * documents with a slug are returned.
+ */
 export const announcementsQuery = groq`
   *[_type == "announcement" && defined(slug.current) && ${PUBLISHED}] | order(publishedAt desc){
-    _id, title, "slug": slug.current, summary, category, publishedAt, pinned
+    _id, title, "slug": slug.current, summary, category, publishedAt, pinned, body
   }
 `;
 

@@ -15,6 +15,8 @@ export type AnnouncementSummary = {
   category: string | null;
   publishedAt: string | null;
   pinned: boolean | null;
+  /** Body is included for the listing's reading panel. Null when no body is published. */
+  body: PortableTextBlock[] | null;
 };
 
 export type AnnouncementDetail = AnnouncementSummary & {
@@ -37,6 +39,7 @@ export async function getAnnouncementListing(): Promise<AnnouncementSummary[]> {
     category: a.category,
     publishedAt: a.publishedAt,
     pinned: a.pinned,
+    body: a.body,
   }));
 }
 

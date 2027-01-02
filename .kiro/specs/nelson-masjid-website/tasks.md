@@ -135,7 +135,7 @@ Do not start this phase until Phase 1 is stable. Do not let prayer ingestion blo
 - [x] **P2-15** Provide a staff review/approval step before publishing imported data.
 - [x] **P2-16** Prevent unapproved or invalid timetables from replacing the last approved timetable.
 - [x] **P2-17** Preserve the previous approved timetable when an import fails.
-- [ ] **P2-18** Display the approved timetable on `/prayer-times` with daily/monthly views required by the requirements.
+- [x] **P2-18** Display the approved timetable on `/prayer-times` with daily/monthly views required by the requirements.
 - [x] **P2-19** Connect the homepage prayer summary to the approved timetable.
 - [ ] **P2-20** Display a clear stale/unavailable status when data cannot be verified; never calculate or invent fallback values.
 - [ ] **P2-21** Document the staff import/review/publish procedure and failure recovery.

@@ -67,6 +67,30 @@ export async function getPublishedPrayerDay(nelsonDate: string): Promise<Approve
   return null;
 }
 
+/**
+ * Raw published rows for one month, or null when no published document exists.
+ *
+ * One request per month, through the same published-only query and `prayer-timetable`
+ * cache tag as the daily lookup. No per-day requests. Rows are returned unvalidated
+ * and must pass through buildMonthView before display.
+ */
+export async function getPublishedMonthRows(
+  key: { year: number; month: number },
+): Promise<{ rows: unknown[] } | null> {
+  "use cache";
+  cacheTag("prayer-timetable");
+  cacheLife("cms");
+
+  const timetable = await fetchPublished<StoredTimetable>(
+    publishedTimetableQuery,
+    "prayer-timetable",
+    { year: key.year, month: key.month },
+    { fresh: true },
+  );
+  if (!timetable) return null;
+  return { rows: Array.isArray(timetable.days) ? timetable.days : [] };
+}
+
 /** Current Nelson date, read inside a cache boundary. */
 export async function getTodayForTimetable(): Promise<string> {
   "use cache";
