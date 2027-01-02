@@ -89,7 +89,7 @@
 - [x] **P1-43** Configure sitemap and robots rules.
 - [ ] **P1-44** Check semantic HTML, heading order, keyboard access, focus visibility, form labels, image alt text, and contrast.
 - [ ] **P1-45** Optimize supplied imagery with Next.js/Sanity image tooling; avoid unnecessary client-side JavaScript.
-- [ ] **P1-46** Test responsive layouts at representative desktop, tablet, and mobile widths.
+- [x] **P1-46** Test responsive layouts at representative desktop, tablet, and mobile widths.
 - [x] **P1-47** Run lint/type checks and a production build. Fix issues introduced by this phase.
 - [ ] **P1-48** Connect the GitHub repository to Vercel and configure only the required environment variables.
 - [ ] **P1-49** Deploy a preview/foundation build to Vercel and verify the required routes and Sanity connectivity.

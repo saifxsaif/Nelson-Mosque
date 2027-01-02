@@ -35,7 +35,7 @@ export default function GalleryPage({ searchParams }: { searchParams: SearchPara
     <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
       <Container className="flex flex-col gap-4 pb-10 pt-12 lg:pt-16">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Photography</p>
-        <h1 className="font-display text-4xl font-semibold text-on-surface sm:text-5xl">Gallery</h1>
+        <h1 className="font-display text-display-md font-semibold text-on-surface sm:text-display-md-desktop">Gallery</h1>
         <p className="max-w-2xl text-base leading-7 text-on-surface-variant">
           Moments from the masjid and community. Select a photograph to view it larger.
         </p>

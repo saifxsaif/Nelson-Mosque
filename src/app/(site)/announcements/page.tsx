@@ -27,7 +27,7 @@ export default async function AnnouncementsPage() {
     <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
       <Container className="flex flex-col gap-4 pb-10 pt-12 lg:pt-16">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Community noticeboard</p>
-        <h1 className="font-display text-4xl font-semibold text-on-surface sm:text-5xl">Announcements</h1>
+        <h1 className="font-display text-display-md font-semibold text-on-surface sm:text-display-md-desktop">Announcements</h1>
         <p className="max-w-2xl text-base leading-7 text-on-surface-variant">
           Notices and updates for the community in Nelson and Tasman.
         </p>

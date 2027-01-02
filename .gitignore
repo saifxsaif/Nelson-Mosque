@@ -42,3 +42,6 @@ next-env.d.ts
 
 # keep the committed template
 !.env.example
+
+# local QA screenshots (visual review evidence, never committed)
+/qa-shots/

@@ -28,7 +28,7 @@ export default async function AboutPageRoute() {
       <Container className="grid gap-10 pb-16 pt-12 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24 lg:pt-20">
         <div className="flex flex-col gap-5 lg:col-span-7">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">About our community</p>
-          <h1 className="font-display text-4xl font-semibold leading-tight text-on-surface sm:text-5xl">
+          <h1 className="font-display text-display-md font-semibold leading-tight text-on-surface sm:text-display-md-desktop">
             {SITE.brandName}
           </h1>
           {about?.introduction ? (

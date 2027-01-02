@@ -32,7 +32,7 @@ export default function EventsPage({ searchParams }: { searchParams: SearchParam
     <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
       <Container className="flex flex-col gap-4 pb-10 pt-12 lg:pt-16">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Community calendar</p>
-        <h1 className="font-display text-4xl font-semibold text-on-surface sm:text-5xl">Events</h1>
+        <h1 className="font-display text-display-md font-semibold text-on-surface sm:text-display-md-desktop">Events</h1>
         <p className="max-w-2xl text-base leading-7 text-on-surface-variant">
           Gatherings, learning and family activities at the masjid. Dates are shown in New Zealand time.
         </p>

@@ -36,7 +36,7 @@ export async function PrayerDailySection() {
             <CalendarClock aria-hidden="true" className="size-4" />
             Nelson, New Zealand
           </p>
-          <h1 className="font-display text-4xl font-semibold text-on-surface sm:text-5xl">Prayer times</h1>
+          <h1 className="font-display text-display-md font-semibold text-on-surface sm:text-display-md-desktop">Prayer times</h1>
           <p className="max-w-2xl text-base leading-7 text-on-surface-variant">
             Daily and monthly timetables for the masjid. Times are shown only once the masjid has approved them.
           </p>
